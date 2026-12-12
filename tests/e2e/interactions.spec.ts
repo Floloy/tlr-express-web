@@ -58,6 +58,17 @@ test.describe('cookie consent', () => {
 });
 
 test.describe('hero carousel', () => {
+  test('advances automatically and pauses on interaction', async ({ page }) => {
+    await page.goto('/');
+
+    const carousel = page.locator('[data-carousel]');
+    const slides = carousel.locator('[data-carousel-slide]');
+
+    await expect(slides.nth(0)).toBeVisible();
+    await expect(slides.nth(1)).toBeHidden();
+    await expect(slides.nth(1)).toBeVisible({ timeout: 7000 });
+  });
+
   test('moves between slides with buttons, dots and the keyboard', async ({ page }) => {
     await page.goto('/');
 

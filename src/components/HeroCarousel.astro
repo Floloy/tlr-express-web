@@ -58,10 +58,10 @@ const total = slides.length;
   id="hero-carousel"
   aria-label="Destacados de TLR Express"
   aria-roledescription="carousel"
-  class="relative overflow-hidden bg-primary-container"
+  class="relative overflow-hidden border border-outline bg-primary-container"
   data-carousel
 >
-  <div aria-live="polite" class="relative min-h-[520px] md:min-h-[560px]">
+  <div aria-live="polite" class="relative min-h-[390px] md:min-h-[430px]">
     {
       slides.map((slide, index) => {
         const isFirst = index === 0;
@@ -75,7 +75,7 @@ const total = slides.length;
             data-carousel-slide
             data-active={String(isFirst)}
             hidden={!isFirst}
-            class="relative min-h-[520px] items-center data-[active=true]:flex md:min-h-[560px]"
+            class="relative min-h-[390px] items-center data-[active=true]:flex md:min-h-[430px]"
           >
             <img
               src={slide.image}
@@ -88,9 +88,9 @@ const total = slides.length;
               class="absolute inset-0 size-full object-cover"
             />
             <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/20" />
-            <div class="relative z-10 w-full py-16 text-white md:py-section">
-              <div class="container-page flex max-w-[1600px] flex-col gap-gutter-md">
-                <div class="flex max-w-2xl flex-col gap-gutter-md">
+            <div class="relative z-10 w-full py-6 text-white md:py-8">
+              <div class="mx-auto flex w-full flex-col gap-gutter-md px-12">
+                <div class="flex max-w-xl flex-col gap-gutter-md">
                   <span class="chip w-fit bg-accent text-primary">
                     <Icon name="truck" class="size-4" />
                     {slide.eyebrow}
@@ -121,12 +121,12 @@ const total = slides.length;
     }
   </div>
 
-  <div class="pointer-events-none absolute inset-y-0 left-3 right-3 z-20 flex items-center justify-between">
+  <div class="pointer-events-none absolute inset-y-0 left-2 right-2 z-20 flex items-center justify-between">
     <button
       type="button"
       data-carousel-prev
       aria-label="Diapositiva anterior"
-      class="pointer-events-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Icon name="chevron-left" class="size-6" />
     </button>
@@ -134,7 +134,7 @@ const total = slides.length;
       type="button"
       data-carousel-next
       aria-label="Siguiente diapositiva"
-      class="pointer-events-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Icon name="chevron-right" class="size-6" />
     </button>
@@ -153,7 +153,7 @@ const total = slides.length;
           data-current={String(index === 0)}
           aria-label={`Ir a la diapositiva ${index + 1}: ${slide.eyebrow}`}
           aria-current={index === 0 ? 'true' : 'false'}
-          class="h-2.5 w-7 cursor-pointer rounded-sm bg-white/60 transition-[width,background-color] hover:bg-white data-[current=true]:w-10 data-[current=true]:bg-accent"
+          class="h-1.5 w-7 cursor-pointer rounded-none bg-white/60 transition-[width,background-color] hover:bg-white data-[current=true]:w-10 data-[current=true]:bg-accent"
         />
       ))
     }
@@ -194,6 +194,29 @@ const total = slides.length;
     prev?.addEventListener('click', () => show(current - 1));
     next?.addEventListener('click', () => show(current + 1));
     dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let autoplay: number | undefined;
+
+    const stopAutoplay = () => {
+      if (autoplay !== undefined) window.clearInterval(autoplay);
+      autoplay = undefined;
+    };
+
+    const startAutoplay = () => {
+      stopAutoplay();
+      if (!reducedMotion.matches) {
+        autoplay = window.setInterval(() => show(current + 1), 6000);
+      }
+    };
+
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+    carousel.addEventListener('focusin', stopAutoplay);
+    carousel.addEventListener('focusout', startAutoplay);
+    reducedMotion.addEventListener('change', startAutoplay);
+
+    startAutoplay();
 
     carousel.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
