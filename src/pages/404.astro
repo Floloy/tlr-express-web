@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { legalLinks, nav } from '@/data/site';
+
+const quickLinks = [
+  ...nav,
+  { href: '/contacto/#cotizacion', label: 'Cotizar carga', match: '/contacto' },
+  ...legalLinks,
+];
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de dirección. Vuelve al inicio o revisa los enlaces principales de TLR Express."
+  noindex
+>
+  <section class="section">
+    <div class="container-page grid items-center gap-gutter-xl lg:grid-cols-2">
+      <div class="flex flex-col gap-4">
+        <p class="font-mono text-display-md text-secondary">404</p>
+        <h1 class="text-display-md-mobile text-primary md:text-display-md">
+          No encontramos esta página
+        </h1>
+        <p class="font-body text-body-lg text-muted">
+          Puede que el enlace esté desactualizado o que la dirección se haya escrito con algún error.
+          Vuelve al inicio o utiliza uno de los accesos directos.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/" class="btn btn-primary">
+            Volver al inicio
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+          <a href="/contacto/#cotizacion" class="btn btn-outline">Cotizar mi carga</a>
+        </div>
+      </div>
+
+      <nav aria-label="Enlaces útiles" class="card p-6">
+        <h2 class="text-title-lg text-primary">Enlaces útiles</h2>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          {
+            quickLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex items-center gap-2 font-body text-body-md text-ink transition-colors hover:text-secondary"
+                >
+                  <Icon name="chevron-right" class="size-4 shrink-0 text-secondary" />
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

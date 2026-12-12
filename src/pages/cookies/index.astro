@@ -1,0 +1,75 @@
+---
+import LegalPage from '@/components/LegalPage.astro';
+import Icon from '@/components/Icon.astro';
+
+const breadcrumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Política de cookies', href: '/cookies/' },
+];
+---
+
+<LegalPage
+  title="Política de cookies"
+  description="Política de cookies y almacenamiento local del sitio de TLR Express: solo usamos almacenamiento esencial, no hay analítica ni publicidad, y los mapas se cargan solo cuando los solicitas."
+  updated="2026-12-12"
+  intro="Qué cookies y almacenamiento local usa este sitio, para qué sirven y cómo puedes cambiar tu preferencia en cualquier momento."
+  breadcrumbs={breadcrumbs}
+>
+  <h2>1. Qué son las cookies y el almacenamiento local</h2>
+  <p>
+    Las cookies son pequeños archivos que un sitio guarda en tu navegador. El almacenamiento local
+    (<em>localStorage</em>) cumple una función similar, pero guarda datos en el navegador sin
+    enviarlos automáticamente al servidor en cada solicitud. Usamos este segundo mecanismo para
+    recordar tu decisión sobre cookies.
+  </p>
+
+  <h2>2. Qué usamos en este sitio</h2>
+  <p>
+    Este sitio no carga cookies de analítica, publicidad ni redes sociales. No elabora perfiles ni
+    rastrea tu navegación entre sitios. El único almacenamiento propio es esencial:
+  </p>
+  <ul>
+    <li>
+      <strong><code>tlr-cookie-consent</code> (localStorage):</strong> guarda si aceptaste todas las
+      cookies o solo las esenciales, junto con la fecha de tu elección. Sirve para no mostrarte el
+      aviso en cada visita. No contiene datos personales.
+    </li>
+  </ul>
+  <p>
+    Los formularios de cotización y del Libro de Reclamaciones no guardan tus datos en el navegador.
+    La información se envía directamente al servidor para su tramitación.
+  </p>
+
+  <h2>3. Contenido de terceros: mapas</h2>
+  <p>
+    Las páginas de contacto y sedes incluyen mapas de Google, pero no se cargan automáticamente.
+    Mientras no pulses “Ver mapa”, no se realiza ninguna solicitud a Google ni se instalan cookies de
+    ese proveedor. Al activar el mapa, Google puede establecer sus propias cookies y tratar datos
+    técnicos conforme a su política de privacidad. Si prefieres evitarlo, usa el enlace “Abrir en
+    Google Maps”, que se abre en una pestaña nueva.
+  </p>
+
+  <h2>4. Cómo gestionar tu preferencia</h2>
+  <p>
+    Puedes cambiar o revocar tu elección cuando quieras con el siguiente botón, que vuelve a abrir el
+    aviso de cookies:
+  </p>
+  <p>
+    <button type="button" class="btn btn-outline btn-sm" data-cookie-open>
+      <Icon name="shield" class="size-4" />
+      Abrir preferencias de cookies
+    </button>
+  </p>
+  <p>
+    También puedes eliminar el almacenamiento local y bloquear cookies desde la configuración de tu
+    navegador. Ten en cuenta que, si borras el almacenamiento, el aviso volverá a aparecer en tu
+    próxima visita.
+  </p>
+
+  <h2>5. Cambios en esta política</h2>
+  <p>
+    Si en el futuro incorporamos herramientas que requieran cookies no esenciales, actualizaremos
+    esta política y solicitaremos tu consentimiento antes de activarlas. La fecha de última
+    actualización aparece al inicio del documento.
+  </p>
+</LegalPage>

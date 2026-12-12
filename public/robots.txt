@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Private / utility routes that should not be indexed.
+Disallow: /api/
+
+Sitemap: https://tlrexpress.pe/sitemap-index.xml

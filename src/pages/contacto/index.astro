@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import LazyMap from '@/components/LazyMap.astro';
+import { contactPending, mailtoHref, mapsHref, sedes, site, telHref } from '@/data/site';
+
+const breadcrumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Contacto y Sedes', href: '/contacto/' },
+];
+
+const email = mailtoHref('Solicitud de cotización desde la web');
+const phone = telHref();
+---
+
+<BaseLayout
+  title="Contacto, sedes y cotización de carga"
+  description="Cotiza tu carga con TLR Express y coordina atención en Lima, Trujillo y Trujillo - El Porvenir."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-primary-container py-gutter-xl text-white">
+    <div class="container-page grid gap-gutter-xl lg:grid-cols-12 lg:items-end">
+      <div class="flex flex-col gap-3 lg:col-span-8">
+        <p class="eyebrow text-accent-soft">Contacto y sedes</p>
+        <h1 class="text-display-md-mobile text-balance text-white md:text-display-md">
+          Coordinemos el traslado de tu carga
+        </h1>
+        <p class="max-w-prose text-pretty font-body text-body-lg text-white/80">
+          Cuéntanos qué necesitas mover y desde dónde. Completa el formulario de cotización o
+          coordina atención en Lima, Trujillo y Trujillo - El Porvenir.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+        <a href="#cotizacion" class="btn btn-primary">
+          Cotizar ahora
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+        <a href="#sedes" class="btn btn-light">Ver sedes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-outline bg-surface-low py-gutter-xl">
+    <div class="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="flex items-start gap-3">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+          <Icon name="phone" class="size-5" />
+        </span>
+        <div class="flex flex-col gap-0.5">
+          <p class="font-label text-label-sm uppercase tracking-[0.1em] text-secondary">Teléfono</p>
+          {
+            phone ? (
+              <a href={phone} class="font-headline text-title-md text-primary hover:underline">
+                {site.phone}
+              </a>
+            ) : (
+              <p class="font-body text-body-md text-muted">
+                <span class="pending-inline">{contactPending.phone}</span>
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+          <Icon name="mail" class="size-5" />
+        </span>
+        <div class="flex min-w-0 flex-col gap-0.5">
+          <p class="font-label text-label-sm uppercase tracking-[0.1em] text-secondary">Correo</p>
+          {
+            email ? (
+              <a href={email} class="break-all font-headline text-title-md text-primary hover:underline">
+                {site.email}
+              </a>
+            ) : (
+              <p class="font-body text-body-md text-muted">
+                <span class="pending-inline">{contactPending.email}</span>
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+          <Icon name="clock" class="size-5" />
+        </span>
+        <div class="flex flex-col gap-0.5">
+          <p class="font-label text-label-sm uppercase tracking-[0.1em] text-secondary">Horario</p>
+          <p class="font-body text-body-md text-muted">
+            <span class="pending-inline">{contactPending.hours}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid items-start gap-gutter-xl lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <QuoteForm />
+      </div>
+
+      <div id="sedes" class="flex scroll-mt-24 flex-col gap-6 lg:col-span-5">
+        <div class="flex flex-col gap-2">
+          <p class="eyebrow">Nuestras sedes</p>
+          <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+            Recibe o despacha tu carga en Lima y Trujillo
+          </h2>
+          <p class="font-body text-body-md text-muted">
+            Puedes dejar tu mercadería en cualquiera de nuestras sedes. También coordinamos el recojo
+            en tu almacén, taller o fábrica.
+          </p>
+        </div>
+
+        {
+          sedes.map((sede) => (
+            <article class="card flex flex-col gap-4 p-5">
+              <header class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase tracking-[0.12em] text-secondary">
+                  {sede.eyebrow}
+                </p>
+                <h3 class="text-title-lg text-primary">{sede.name}</h3>
+              </header>
+              {sede.addressLines.length > 0 && (
+                <address class="flex gap-2 font-body text-body-md not-italic text-muted">
+                  <Icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-secondary" />
+                  <span>
+                    {sede.addressLines.map((line) => <span class="block">{line}</span>)}
+                  </span>
+                </address>
+              )}
+              <p class="font-body text-body-md text-muted">{sede.note}</p>
+              {sede.mapQuery && (
+                <>
+                  <LazyMap query={sede.mapQuery} label={sede.eyebrow} />
+                  <a
+                    href={mapsHref(sede.mapQuery)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-arrow text-label-sm"
+                  >
+                    Abrir ubicación en Google Maps
+                    <Icon name="arrow-up-right" class="size-3.5" />
+                    <span class="sr-only">— {sede.eyebrow} (se abre en una pestaña nueva)</span>
+                  </a>
+                </>
+              )}
+            </article>
+          ))
+        }
+
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-outline bg-surface-low py-section">
+    <div class="container-page grid gap-gutter-xl lg:grid-cols-2">
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow">Antes de escribirnos</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Qué datos nos ayudan a cotizar mejor
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          Con la siguiente información podemos proponerte la unidad adecuada y darte una respuesta
+          más precisa:
+        </p>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {
+          [
+            'Origen y destino exactos',
+            'Tipo y cantidad de mercadería',
+            'Peso y volumen aproximados',
+            'Si requiere recojo o entrega en puerta',
+            'Fecha estimada del despacho',
+            'Necesidad de almacenaje o consolidación',
+          ].map((item) => (
+            <li class="flex items-start gap-2 font-body text-body-md text-ink">
+              <Icon name="check" class="mt-0.5 size-4 shrink-0 text-whatsapp" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

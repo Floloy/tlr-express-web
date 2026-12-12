@@ -1,0 +1,88 @@
+---
+/**
+ * Cookie consent banner.
+ *
+ * The site loads no analytics or advertising scripts, so "essential only" is
+ * already the default behaviour. The banner still records an explicit choice so
+ * a future consent-gated integration can read it before loading anything.
+ */
+---
+
+<section
+  id="cookie-banner"
+  class="fixed inset-x-0 bottom-0 z-[60] border-t border-outline bg-white shadow-[0_-8px_30px_rgb(0_28_93_/_0.12)]"
+  aria-labelledby="cookie-banner-title"
+  hidden
+>
+  <div class="container-page flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-2xl">
+      <h2 id="cookie-banner-title" class="font-headline text-title-md text-primary">
+        Podemos mejorar tu experiencia con cookies
+      </h2>
+      <p class="mt-1 font-body text-body-md text-muted">
+        Usamos cookies esenciales para recordar tu configuración y permitir que el sitio funcione.
+        Con tu permiso podremos medir el uso y ofrecerte una experiencia más personalizada.
+        Si rechazas, seguirás pudiendo navegar sin funciones opcionales. Puedes leer la
+        <a href="/cookies/" class="font-label text-secondary underline hover:text-primary">
+          política de cookies
+        </a>.
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <button type="button" class="btn btn-primary btn-sm" data-consent="all">Aceptar cookies</button>
+      <button type="button" class="btn btn-outline btn-sm" data-consent="essential">Rechazar</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'tlr-cookie-consent';
+  const banner = document.getElementById('cookie-banner');
+
+  function readConsent(): string | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as { value?: string };
+      return parsed.value === 'all' || parsed.value === 'essential' ? parsed.value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveConsent(value: 'all' | 'essential') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ value, ts: Date.now() }));
+    } catch {
+      /* Storage can be blocked; the choice still applies for this page view. */
+    }
+    document.documentElement.dataset.cookieConsent = value;
+  }
+
+  function hideBanner() {
+    if (banner) banner.hidden = true;
+  }
+
+  const existing = readConsent();
+  if (existing) {
+    document.documentElement.dataset.cookieConsent = existing;
+  } else if (banner) {
+    banner.hidden = false;
+  }
+
+  banner?.addEventListener('click', (event) => {
+    const target = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-consent]');
+    if (!target) return;
+    const value = target.dataset.consent;
+    if (value !== 'all' && value !== 'essential') return;
+    saveConsent(value);
+    hideBanner();
+  });
+
+  document.addEventListener('click', (event) => {
+    const opener = (event.target as HTMLElement).closest<HTMLElement>('[data-cookie-open]');
+    if (!opener || !banner) return;
+    event.preventDefault();
+    banner.hidden = false;
+  });
+</script>

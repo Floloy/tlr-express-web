@@ -1,0 +1,102 @@
+---
+/**
+ * Site header: sticky bar with the wordmark, desktop navigation, quote CTA and
+ * a CSS-only mobile menu built on <details> so it still works with no JS.
+ */
+import BrandLogo from './BrandLogo.astro';
+import { nav } from '@/data/site';
+
+const pathname = Astro.url.pathname;
+const isCurrent = (match: string) =>
+  match === '/' ? pathname === '/' : pathname.startsWith(match);
+---
+
+<header class="sticky top-0 z-40 border-b border-outline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+  <div class="container-page flex h-[72px] items-center justify-between gap-3">
+    <a href="/" class="flex shrink-0 items-center gap-gutter-sm rounded-sm">
+      <span class="sr-only sm:hidden">TLR Express, ir al inicio</span>
+      <BrandLogo class="h-[118px] w-[118px] object-contain" />
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-gutter-xl md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.match) ? 'page' : undefined}
+            class:list={[
+              'font-label text-label-lg transition-colors hover:text-primary',
+              isCurrent(item.match)
+                ? 'border-b-2 border-secondary pb-1 text-secondary'
+                : 'text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a href="/contacto/" class="btn btn-primary btn-sm whitespace-nowrap">Cotizar carga</a>
+
+      <details class="group md:hidden">
+        <summary
+          class="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-md border border-outline text-primary transition-colors hover:bg-surface-mid [&::-webkit-details-marker]:hidden"
+        >
+          <span class="sr-only">Abrir menú de navegación</span>
+          <svg
+            class="size-6 group-open:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path>
+          </svg>
+          <svg
+            class="hidden size-6 group-open:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </summary>
+
+        <nav
+          aria-label="Navegación principal móvil"
+          class="absolute inset-x-0 top-full border-t border-outline bg-white shadow-card"
+        >
+          <ul class="container-page flex flex-col gap-1 py-gutter-md">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.match) ? 'page' : undefined}
+                    class:list={[
+                      'block rounded-md px-3 py-3 font-label text-label-lg transition-colors hover:bg-surface-mid',
+                      isCurrent(item.match)
+                        ? 'bg-surface-mid text-secondary'
+                        : 'text-ink',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,208 @@
+---
+/**
+ * Accessible hero carousel.
+ *
+ * Manual advance only (no autoplay), three slides, arrow-key support and
+ * rectangular indicators matching the visual reference. Only the first slide
+ * loads eagerly and at high priority; the rest are lazy.
+ */
+import Icon from './Icon.astro';
+
+interface Slide {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  primary: { href: string; label: string };
+  secondary?: { href: string; label: string };
+}
+
+const slides: Slide[] = [
+  {
+    eyebrow: 'Transporte terrestre de carga',
+    title: 'Transporte de carga en Perú para tu negocio',
+    description:
+      'Trasladamos mercadería, maquinaria y carga paletizada desde Lima y Trujillo hacia todo el Perú, con coordinación directa de cada despacho.',
+    image: '/img/hero-ruta.svg',
+    alt: 'Ilustración de un camión de carga TLR Express en una ruta nacional al atardecer',
+    primary: { href: '/contacto/#cotizacion', label: 'Cotizar mi carga' },
+    secondary: { href: '/servicios/', label: 'Ver servicios y flota' },
+  },
+  {
+    eyebrow: 'Almacenaje y consolidación',
+    title: 'Recibimos, consolidamos y despachamos tu mercadería',
+    description:
+      'Recibe tu carga en nuestras sedes, consolida pedidos y coordina el despacho con un solo punto de contacto.',
+    image: '/img/hero-almacen.svg',
+    alt: 'Ilustración de un almacén logístico con palets y montacargas',
+    primary: { href: '/contacto/#cotizacion', label: 'Coordinar un despacho' },
+    secondary: { href: '/servicios/#almacenaje', label: 'Conocer el servicio' },
+  },
+  {
+    eyebrow: 'Tres sedes en Lima y Trujillo',
+    title: 'Deja tu carga donde te quede más cerca',
+    description:
+      'Atendemos en Lima, Trujillo y Trujillo - El Porvenir. También coordinamos el recojo en tu almacén o fábrica.',
+    image: '/img/hero-sedes.svg',
+    alt: 'Ilustración de tres sedes logísticas conectadas por una ruta',
+    primary: { href: '/contacto/#sedes', label: 'Ver sedes y direcciones' },
+    secondary: { href: '/contacto/#cotizacion', label: 'Solicitar recojo' },
+  },
+];
+
+const total = slides.length;
+---
+
+<section
+  id="hero-carousel"
+  aria-label="Destacados de TLR Express"
+  aria-roledescription="carousel"
+  class="relative overflow-hidden bg-primary-container"
+  data-carousel
+>
+  <div aria-live="polite" class="relative min-h-[520px] md:min-h-[560px]">
+    {
+      slides.map((slide, index) => {
+        const isFirst = index === 0;
+        const Heading = isFirst ? 'h1' : 'h2';
+        return (
+          <div
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} de ${total}`}
+            aria-hidden={isFirst ? undefined : 'true'}
+            data-carousel-slide
+            data-active={String(isFirst)}
+            hidden={!isFirst}
+            class="relative min-h-[520px] items-center data-[active=true]:flex md:min-h-[560px]"
+          >
+            <img
+              src={slide.image}
+              width="1600"
+              height="900"
+              alt={slide.alt}
+              loading={isFirst ? 'eager' : 'lazy'}
+              fetchpriority={isFirst ? 'high' : 'auto'}
+              decoding="async"
+              class="absolute inset-0 size-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/20" />
+            <div class="relative z-10 w-full py-16 text-white md:py-section">
+              <div class="container-page flex max-w-[1600px] flex-col gap-gutter-md">
+                <div class="flex max-w-2xl flex-col gap-gutter-md">
+                  <span class="chip w-fit bg-accent text-primary">
+                    <Icon name="truck" class="size-4" />
+                    {slide.eyebrow}
+                  </span>
+                  <Heading class="text-shadow-hero text-balance text-display-lg-mobile md:text-display-lg">
+                    {slide.title}
+                  </Heading>
+                  <p class="max-w-prose text-pretty font-body text-body-lg text-white/85">
+                    {slide.description}
+                  </p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a href={slide.primary.href} class="btn btn-primary">
+                      {slide.primary.label}
+                      <Icon name="arrow-right" class="size-4" />
+                    </a>
+                    {slide.secondary && (
+                      <a href={slide.secondary.href} class="btn btn-light">
+                        {slide.secondary.label}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <div class="pointer-events-none absolute inset-y-0 left-3 right-3 z-20 flex items-center justify-between">
+    <button
+      type="button"
+      data-carousel-prev
+      aria-label="Diapositiva anterior"
+      class="pointer-events-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <Icon name="chevron-left" class="size-6" />
+    </button>
+    <button
+      type="button"
+      data-carousel-next
+      aria-label="Siguiente diapositiva"
+      class="pointer-events-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <Icon name="chevron-right" class="size-6" />
+    </button>
+  </div>
+
+  <div
+    role="group"
+    aria-label="Elegir diapositiva"
+    class="absolute bottom-6 left-6 z-20 flex items-center gap-2 md:left-16"
+  >
+    {
+      slides.map((slide, index) => (
+        <button
+          type="button"
+          data-carousel-dot
+          data-current={String(index === 0)}
+          aria-label={`Ir a la diapositiva ${index + 1}: ${slide.eyebrow}`}
+          aria-current={index === 0 ? 'true' : 'false'}
+          class="h-2.5 w-7 cursor-pointer rounded-sm bg-white/60 transition-[width,background-color] hover:bg-white data-[current=true]:w-10 data-[current=true]:bg-accent"
+        />
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.hidden = !active;
+        slide.dataset.active = String(active);
+        if (active) {
+          slide.removeAttribute('aria-hidden');
+        } else {
+          slide.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.dataset.current = String(active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    };
+
+    prev?.addEventListener('click', () => show(current - 1));
+    next?.addEventListener('click', () => show(current + 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + 1);
+      }
+    });
+  }
+</script>

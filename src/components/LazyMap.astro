@@ -1,0 +1,76 @@
+---
+/**
+ * Click-to-load map.
+ *
+ * Nothing is requested from Google until the visitor asks for the map, so the
+ * page loads no third-party cookies by default and the map stays off the
+ * critical path. The embed URL uses the address query, since no coordinates
+ * were supplied.
+ */
+import Icon from './Icon.astro';
+import { mapsHref } from '@/data/site';
+
+interface Props {
+  query: string;
+  label: string;
+  class?: string;
+}
+
+const { query, label, class: className = '' } = Astro.props;
+const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+const externalHref = mapsHref(query);
+---
+
+<div class:list={['overflow-hidden rounded-md border border-outline bg-surface-low', className]} data-lazy-map>
+  <button
+    type="button"
+    data-map-load
+    data-map-src={embedSrc}
+    class="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-label text-label-sm text-primary transition-colors hover:bg-surface-mid"
+  >
+    <span class="inline-flex items-center gap-2">
+      <Icon name="map-pin" class="size-4 shrink-0 text-secondary" />
+      Ver mapa de {label}
+    </span>
+    <Icon name="chevron-down" class="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180" />
+  </button>
+
+  <div data-map-target hidden class="border-t border-outline">
+    <iframe
+      title={`Mapa de ${label}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="block h-64 w-full border-0"
+    ></iframe>
+    <p class="border-t border-outline px-4 py-2 font-body text-label-sm text-muted">
+      ¿No carga el mapa?
+      <a href={externalHref} target="_blank" rel="noopener noreferrer" class="font-label text-secondary underline">
+        Abrir en Google Maps
+      </a>
+    </p>
+  </div>
+</div>
+
+<script>
+  const maps = document.querySelectorAll<HTMLElement>('[data-lazy-map]');
+
+  maps.forEach((map) => {
+    const trigger = map.querySelector<HTMLButtonElement>('[data-map-load]');
+    const target = map.querySelector<HTMLElement>('[data-map-target]');
+    const frame = map.querySelector<HTMLIFrameElement>('iframe');
+
+    trigger?.addEventListener('click', () => {
+      if (!trigger || !target || !frame) return;
+
+      if (target.hidden) {
+        frame.src = trigger.dataset.mapSrc ?? '';
+        target.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+      } else {
+        target.hidden = true;
+        frame.src = '';
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>

@@ -1,0 +1,120 @@
+---
+import LegalPage from '@/components/LegalPage.astro';
+import { site } from '@/data/site';
+
+const breadcrumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Términos y condiciones', href: '/terminos/' },
+];
+---
+
+<LegalPage
+  title="Términos y condiciones"
+  description="Términos y condiciones de uso del sitio web de TLR Express y de las solicitudes de cotización de transporte de carga y almacenaje."
+  updated="2026-12-12"
+  intro="Condiciones generales para el uso de este sitio web y para el envío de solicitudes de cotización de transporte de carga y almacenaje."
+  breadcrumbs={breadcrumbs}
+>
+  <h2>1. Información del titular</h2>
+  <p>
+    Este sitio web es operado por <strong>{site.legalName}</strong>, que opera comercialmente como
+    <strong>TLR Express</strong>, con RUC <strong>{site.ruc}</strong> y domicilio en Calle Puerto
+  </p>
+
+  <h2>2. Aceptación de las condiciones</h2>
+  <p>
+    Al navegar por este sitio y utilizar sus formularios aceptas estos términos y condiciones. Si no
+    estás de acuerdo, te pedimos no utilizar los formularios ni enviar información.
+  </p>
+
+  <h2>3. Naturaleza de la información publicada</h2>
+  <p>
+    El contenido del sitio tiene carácter informativo. Las descripciones de servicios, unidades y
+    cobertura son referenciales: la disponibilidad, las capacidades y las condiciones de cada
+    despacho se confirman de forma individual al cotizar. Nada de lo publicado constituye una oferta
+    vinculante ni garantiza disponibilidad inmediata.
+  </p>
+
+  <h2>4. Solicitudes de cotización</h2>
+  <p>
+    El envío de un formulario de cotización no genera por sí mismo un contrato de transporte. La
+    cotización que recibas estará sujeta a confirmación de la ruta, la unidad disponible, el tipo de
+    carga, la fecha y las condiciones de recojo y entrega. El servicio se entiende contratado solo
+    cuando ambas partes confirman las condiciones y la documentación correspondiente.
+  </p>
+  <p>
+    La información que proporciones debe ser veraz, completa y actualizada, en especial el origen,
+    destino, tipo de mercadería, peso y requisitos especiales. Datos inexactos pueden afectar la
+    cotización, la seguridad del traslado o la viabilidad del servicio.
+  </p>
+
+  <h2>5. Mercadería y restricciones</h2>
+  <p>
+    No se aceptan cargas cuya naturaleza, embalaje o documentación incumplan la normativa aplicable.
+    Queda prohibido solicitar el traslado de mercadería ilícita, peligrosa sin la declaración y el
+    cumplimiento de las normas específicas, o que pueda poner en riesgo a personas, unidades o
+    terceros. Podemos rechazar una solicitud cuando existan motivos razonables para ello.
+  </p>
+  <p>
+    El remitente es responsable de declarar correctamente el contenido, entregar la documentación
+    requerida y asegurar un embalaje adecuado para el transporte terrestre.
+  </p>
+
+  <h2>6. Precios y pagos</h2>
+  <p>
+    Los importes que se comuniquen en una cotización se refieren exclusivamente a las condiciones
+    indicadas en ella y pueden variar si cambian el peso, el volumen, la ruta, la fecha o los
+    servicios adicionales solicitados. Las condiciones de pago, comprobantes y facturación se
+    informan al confirmar el servicio.
+  </p>
+
+  <h2>7. Libro de Reclamaciones</h2>
+  <p>
+    La empresa pone a disposición de los consumidores un Libro de Reclamaciones conforme a la Ley
+    N.º 29571. Cuando esté disponible, el acceso se ofrece mediante el enlace externo indicado en el
+    pie de página de este sitio, y también de forma presencial en nuestras sedes. El uso del libro es
+    gratuito y no impide acudir a otras vías de solución de controversias ni es requisito para
+    denunciar ante INDECOPI.
+  </p>
+
+  <h2>8. Propiedad intelectual</h2>
+  <p>
+    Las marcas, textos, ilustraciones, logotipos, diseño y demás contenidos de este sitio pertenecen
+    a {site.legalName} o se utilizan con autorización. No se permite su reproducción, distribución o
+    modificación sin consentimiento previo por escrito, salvo los usos permitidos por ley.
+  </p>
+
+  <h2>9. Enlaces a terceros</h2>
+  <p>
+    El sitio puede incluir enlaces o contenidos de terceros, como mapas de Google. No controlamos
+    esos servicios y no respondemos por sus contenidos, disponibilidad o políticas. El acceso a
+    ellos es responsabilidad del usuario.
+  </p>
+
+  <h2>10. Limitación de responsabilidad</h2>
+  <p>
+    Dentro de los límites permitidos por la ley, no respondemos por daños indirectos derivados del
+    uso del sitio, de la imposibilidad de acceder a él o de información desactualizada. Esta
+    limitación no afecta los derechos que la normativa de protección al consumidor reconoce a los
+    consumidores ni la responsabilidad que no pueda excluirse legalmente.
+  </p>
+
+  <h2>11. Modificaciones</h2>
+  <p>
+    Podemos actualizar estos términos para reflejar cambios normativos o en el sitio. La versión
+    vigente es la publicada en esta página, con la fecha de última actualización indicada al inicio.
+  </p>
+
+  <h2>12. Ley aplicable y jurisdicción</h2>
+  <p>
+    Estos términos se rigen por la legislación peruana. Cualquier controversia se somete a los
+    jueces y tribunales competentes del Perú, sin perjuicio de los derechos del consumidor de acudir
+    a la autoridad administrativa correspondiente.
+  </p>
+
+  <h2>13. Contacto</h2>
+  <p>
+    Para consultas sobre estos términos, escríbenos a
+    <span class="pending">correo de contacto por confirmar</span> o acércate a nuestras sedes de
+  </p>
+</LegalPage>

@@ -1,0 +1,183 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroCarousel from '@/components/HeroCarousel.astro';
+import Icon from '@/components/Icon.astro';
+import { cargoSolutions, processSteps, sedes, site, mapsHref } from '@/data/site';
+
+const highlights = [
+  {
+    icon: 'package' as const,
+    title: 'Carga seca, maquinaria y consolidada',
+    description: 'Unidades cerradas, plataformas y semirremolques según tu mercadería.',
+  },
+  {
+    icon: 'building' as const,
+    title: 'Sedes en Lima y Trujillo',
+    description: 'Tres puntos de recepción y despacho en Lima y Trujillo.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'Atención directa, sin intermediarios',
+    description: 'Coordinas tu despacho con el equipo que opera la carga.',
+  },
+];
+---
+
+<BaseLayout
+  title="Transporte de carga en Perú"
+  description="TLR Express: transporte de carga pesada y voluminosa, almacenaje y distribución desde Lima y Trujillo hacia todo el Perú. Cotiza tu carga en línea."
+>
+  <section class="pb-gutter-xl">
+    <HeroCarousel />
+  </section>
+
+  <section class="border-y border-outline bg-surface-low py-gutter-xl">
+    <div class="container-page grid gap-4 md:grid-cols-3">
+      {
+        highlights.map((item) => (
+          <div class="flex items-start gap-4">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+              <Icon name={item.icon} class="size-5" />
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <p class="font-headline text-title-md text-primary">{item.title}</p>
+              <p class="font-body text-body-md text-muted">{item.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="flex max-w-2xl flex-col gap-2">
+          <p class="eyebrow">Soluciones de transporte</p>
+          <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+            Soluciones pensadas para carga grande
+          </h2>
+          <p class="font-body text-body-lg text-muted">
+            Adaptamos la unidad y la operación al volumen real de tu negocio: desde palets
+            consolidados hasta maquinaria que necesita plataforma.
+          </p>
+        </div>
+        <a href="/servicios/" class="link-arrow shrink-0">
+          Ver servicios y flota
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          cargoSolutions.map((solution, index) => (
+            <article class="card flex h-full flex-col gap-4 p-6">
+              <span class="flex size-11 items-center justify-center rounded-md bg-surface-mid text-secondary">
+                <Icon
+                  name={index === 0 ? 'package' : index === 1 ? 'layers' : 'warehouse'}
+                  class="size-5"
+                />
+              </span>
+              <h3 class="text-title-lg text-primary">{solution.title}</h3>
+              <p class="font-body text-body-md text-muted">{solution.description}</p>
+              <a href="/contacto/#cotizacion" class="link-arrow mt-auto text-label-sm">
+                Cotizar
+                <Icon name="arrow-right" class="size-3.5" />
+                <span class="sr-only">— {solution.title}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-outline bg-surface-low py-section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex max-w-2xl flex-col gap-2">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          De la consulta a la entrega, sin pasos de más
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          Un proceso simple, con un solo equipo coordinando tu carga de principio a fin.
+        </p>
+      </div>
+
+      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          processSteps.map((step, index) => (
+            <li class="flex flex-col gap-3 border-t-2 border-accent pt-4">
+              <span class="font-mono text-mono-md text-secondary tabular-nums">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-title-lg text-primary">{step.title}</h3>
+              <p class="font-body text-body-md text-muted">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid items-center gap-gutter-xl lg:grid-cols-12">
+      <div class="flex flex-col gap-4 lg:col-span-7">
+        <p class="eyebrow">Nuestras sedes</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Tres puntos clave para recibir tu mercadería
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          Coordina tu carga en nuestras sedes de Lima y Trujillo, o solicita el recojo directo en tu
+          almacén o fábrica.
+        </p>
+
+        <div class="grid gap-4 pt-2 sm:grid-cols-2">
+          {
+            sedes.map((sede) => (
+              <div class="card flex flex-col gap-2 p-4">
+                <p class="font-label text-label-sm uppercase tracking-[0.1em] text-secondary">
+                  {sede.eyebrow}
+                </p>
+                <p class="font-headline text-title-md text-primary">{sede.name}</p>
+                {sede.addressLines.length > 0 && (
+                  <address class="font-body text-body-md not-italic text-muted">
+                    {sede.addressLines.join(', ')}
+                  </address>
+                )}
+                {sede.mapQuery && (
+                  <a
+                    href={mapsHref(sede.mapQuery)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-arrow mt-auto text-label-sm"
+                  >
+                    Ver en el mapa
+                    <Icon name="arrow-up-right" class="size-3.5" />
+                    <span class="sr-only">— {sede.eyebrow} (se abre en una pestaña nueva)</span>
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="card flex flex-col gap-4 bg-primary-container p-gutter-xl text-white lg:col-span-5">
+        <Icon name="truck" class="size-8 text-accent" />
+        <h3 class="text-title-lg text-white">¿Listo para mover tu carga?</h3>
+        <p class="font-body text-body-md text-white/80">
+          Envíanos el origen, destino y tipo de mercadería. Te respondemos con la tarifa y la
+          disponibilidad por el canal que indiques.
+        </p>
+        <a href="/contacto/#cotizacion" class="btn btn-primary self-start">
+          Ir al formulario
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+        <p class="border-t border-white/15 pt-3 font-body text-label-sm text-white/70">
+          Operamos desde {site.foundedYear}. {site.slogan}.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

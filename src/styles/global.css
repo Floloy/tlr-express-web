@@ -1,0 +1,405 @@
+@import '@fontsource-variable/red-hat-display';
+@import '@fontsource-variable/commissioner';
+@import '@fontsource-variable/source-code-pro';
+@import 'tailwindcss';
+
+/* --------------------------------------------------------------------------
+   Design tokens extracted from the TLR Express visual reference.
+   -------------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-headline: 'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-title: 'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Source Code Pro Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #001c5d;
+  --color-primary-container: #16327c;
+  --color-primary-soft: #e9edff;
+  --color-secondary: #a23f00;
+  --color-secondary-dark: #7a3000;
+  --color-accent: #fd6c19;
+  --color-accent-soft: #ffdbcc;
+  --color-surface: #f9f9ff;
+  --color-surface-low: #f1f3ff;
+  --color-surface-mid: #e9edff;
+  --color-surface-high: #e1e8fd;
+  --color-ink: #141b2a;
+  --color-muted: #444651;
+  --color-outline: #c5c6d3;
+  --color-outline-dark: #757682;
+  --color-inverse: #edf0ff;
+  --color-whatsapp: #006b5f;
+  --color-whatsapp-dark: #004d44;
+  --color-error: #ba1a1a;
+  --color-error-soft: #ffdad6;
+  --color-success: #006b5f;
+
+  --spacing-page: 1.5rem;
+  --spacing-section: 4rem;
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(20 27 42 / 0.06);
+  --shadow-float: 0 12px 32px rgb(0 28 93 / 0.18);
+
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.375rem;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 2.125rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-display-md: 2.375rem;
+  --text-display-md--line-height: 2.75rem;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 1.75rem;
+  --text-display-md-mobile--line-height: 2.125rem;
+  --text-display-md-mobile--letter-spacing: -0.02em;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.125rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.5rem;
+  --text-headline-lg-mobile--line-height: 1.875rem;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.3125rem;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--font-weight: 600;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-body text-base text-ink antialiased;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1600px] px-page;
+  }
+
+  @media (min-width: 1536px) {
+    .section {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+
+    .text-display-lg-mobile {
+      font-size: 3.5rem;
+      line-height: 3.875rem;
+    }
+
+    .text-display-md {
+      font-size: 2.625rem;
+      line-height: 3rem;
+    }
+
+    .text-headline-lg {
+      font-size: 2.25rem;
+      line-height: 2.75rem;
+    }
+
+    .text-body-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  .section {
+    @apply py-section;
+  }
+
+  .eyebrow {
+    @apply font-label text-label-sm uppercase tracking-[0.14em] text-secondary;
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-[100] rounded-md bg-primary px-4 py-3 font-label text-label-lg text-white shadow-float;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-6 py-3 text-center font-label text-label-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-secondary text-white hover:bg-secondary-dark;
+  }
+
+  .btn-outline {
+    @apply border border-primary/25 bg-transparent text-primary hover:bg-primary-soft;
+  }
+
+  .btn-light {
+    @apply bg-white text-primary hover:bg-surface-low;
+  }
+
+  .btn-ghost {
+    @apply bg-surface-mid text-primary hover:bg-surface-high;
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp text-white hover:bg-whatsapp-dark;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-label-sm;
+  }
+
+  .card {
+    @apply rounded-card border border-outline bg-white shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-pill px-3 py-1 font-label text-label-sm;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1 font-label text-label-lg text-secondary transition-colors hover:text-primary;
+  }
+
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .field-label {
+    @apply font-label text-label-lg text-ink;
+  }
+
+  .field-hint {
+    @apply font-body text-label-sm text-muted;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-md border border-outline bg-white px-3 py-2.5 font-body text-body-md text-ink placeholder:text-outline-dark/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .select {
+    @apply appearance-none bg-[length:18px] bg-[right_0.75rem_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23444651' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .textarea {
+    @apply min-h-28 resize-y;
+  }
+
+  .checkbox-row {
+    @apply flex items-start gap-3;
+  }
+
+  .checkbox {
+    @apply mt-0.5 size-5 shrink-0 cursor-pointer rounded border-outline text-secondary accent-secondary;
+  }
+
+  .alert {
+    @apply rounded-md border px-4 py-3 font-body text-body-md;
+  }
+
+  .alert-info {
+    @apply border-primary/20 bg-primary-soft text-primary;
+  }
+
+  .alert-warning {
+    @apply border-accent/40 bg-accent-soft text-ink;
+  }
+
+  .alert-error {
+    @apply border-error/30 bg-error-soft text-error;
+  }
+
+  .alert-success {
+    @apply border-whatsapp/30 bg-[#e6f4f1] text-whatsapp-dark;
+  }
+
+  .pending-inline {
+    @apply rounded-sm bg-accent-soft px-1.5 py-0.5 font-mono text-[0.85em] font-semibold text-secondary-dark;
+  }
+
+  .field-error {
+    @apply font-label text-label-sm text-error;
+  }
+
+  .input-invalid {
+    @apply border-error focus:border-error focus:ring-error/20;
+  }
+
+  .prose-legal {
+    @apply max-w-none font-body text-body-lg text-muted;
+  }
+
+  .prose-legal h2 {
+    @apply mt-10 mb-3 font-headline text-headline-md text-primary;
+  }
+
+  .prose-legal h3 {
+    @apply mt-6 mb-2 font-headline text-title-lg text-ink;
+  }
+
+  .prose-legal p {
+    @apply mb-4;
+  }
+
+  .prose-legal ul,
+  .prose-legal ol {
+    @apply mb-5 ml-5 space-y-2;
+  }
+
+  .prose-legal ul {
+    @apply list-disc;
+  }
+
+  .prose-legal ol {
+    @apply list-decimal;
+  }
+
+  .prose-legal a {
+    @apply text-secondary underline hover:text-primary;
+  }
+
+  .prose-legal strong {
+    @apply text-ink;
+  }
+
+  .prose-legal .pending {
+    @apply rounded-sm bg-accent-soft px-1 py-0.5 font-mono text-[0.8em] font-semibold text-secondary-dark;
+  }
+}
+
+@layer utilities {
+  .hero-pattern {
+    background-color: var(--color-primary-container);
+    background-image:
+      radial-gradient(ellipse at 78% 20%, rgb(253 108 25 / 0.28), transparent 46%),
+      radial-gradient(ellipse at 15% 100%, rgb(0 28 93 / 0.7), transparent 55%),
+      linear-gradient(135deg, #0a2266 0%, #16327c 54%, #1b3d93 100%);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.28);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

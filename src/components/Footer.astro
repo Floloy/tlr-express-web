@@ -1,0 +1,184 @@
+---
+/**
+ * Site footer. Contact rows are only rendered when the number/email is
+ * configured, so the site never shows a made-up phone or address.
+ */
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+import {
+  site,
+  nav,
+  sedes,
+  legalLinks,
+  contactPending,
+  mailtoHref,
+  telHref,
+  mapsHref,
+} from '@/data/site';
+
+const email = mailtoHref('Consulta desde la web');
+const phone = telHref();
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-primary bg-primary text-inverse">
+  <div class="container-page grid gap-gutter-xl py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="flex flex-col gap-3 md:col-span-2 lg:col-span-1">
+      <a href="/" class="flex items-center gap-gutter-sm self-start">
+        <span class="rounded-md bg-white p-1.5">
+          <BrandLogo class="h-[86px] w-[86px] object-contain" />
+        </span>
+        <span class="flex flex-col">
+          <span class="font-headline text-title-lg leading-tight text-white">TLR Express</span>
+          <span class="font-body text-label-sm text-inverse/70">Entrega a tiempo</span>
+        </span>
+      </a>
+      <p class="max-w-sm font-body text-body-md text-inverse/80">
+        Transporte terrestre de carga y almacenaje desde Lima y Trujillo hacia todo el Perú.
+        Operamos desde {site.foundedYear}.
+      </p>
+      {(email || phone) && (
+        <ul class="mt-1 flex flex-col gap-2 font-body text-body-md">
+          {phone && (
+            <li>
+              <a href={phone} class="inline-flex items-center gap-2 hover:underline">
+                <Icon name="phone" class="size-4 shrink-0" />
+                {site.phone}
+              </a>
+            </li>
+          )}
+          {email && (
+            <li>
+              <a href={email} class="inline-flex items-center gap-2 break-all hover:underline">
+                <Icon name="mail" class="size-4 shrink-0" />
+                {site.email}
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+      {!email && !phone && (
+        <p class="font-body text-label-sm text-inverse/60">
+          {contactPending.email} · {contactPending.phone}
+        </p>
+      )}
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <h2 class="font-label text-label-lg text-accent">Nuestras sedes</h2>
+      {
+        sedes.map((sede) => (
+          <div class="flex flex-col gap-1">
+            <p class="font-label text-label-sm text-white">{sede.eyebrow}</p>
+            {sede.addressLines.length > 0 && (
+              <address class="font-body text-body-md not-italic text-inverse/80">
+                {sede.addressLines.join(', ')}
+              </address>
+            )}
+            {sede.mapQuery && (
+              <a
+                href={mapsHref(sede.mapQuery)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-arrow text-label-sm text-accent hover:text-white"
+              >
+                Ver en el mapa
+                <Icon name="arrow-up-right" class="size-3.5" />
+                <span class="sr-only">— {sede.eyebrow} (se abre en una pestaña nueva)</span>
+              </a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <nav aria-label="Navegación del pie de página" class="flex flex-col gap-2">
+      <h2 class="font-label text-label-lg text-accent">Navegación</h2>
+      {
+        nav.map((item) => (
+          <a href={item.href} class="font-body text-body-md text-inverse/80 hover:text-white hover:underline">
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contacto/#cotizacion"
+        class="font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+      >
+        Cotizar carga
+      </a>
+    </nav>
+
+    <div class="flex flex-col gap-2">
+      <h2 class="font-label text-label-lg text-accent">Información legal</h2>
+      {
+        legalLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      {site.complaintsUrl && (
+        <a
+          href={site.complaintsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+        >
+          <Icon name="file-text" class="size-4 shrink-0" />
+          Libro de Reclamaciones
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      )}
+      <button
+        type="button"
+        data-cookie-open
+        class="w-fit cursor-pointer text-left font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+      >
+        Preferencias de cookies
+      </button>
+      <div class="mt-1 flex items-center gap-3">
+        <a
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+        >
+          Instagram
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+        <a
+          href={site.tiktok}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-body text-body-md text-inverse/80 hover:text-white hover:underline"
+        >
+          TikTok
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+      <dl class="mt-2 flex flex-col gap-1 font-body text-label-sm text-inverse/70">
+        <div class="flex gap-1">
+          <dt class="sr-only">Razón social</dt>
+          <dd>{site.legalName}</dd>
+        </div>
+        <div class="flex gap-1">
+          <dt>RUC</dt>
+          <dd>{site.ruc}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="container-page flex flex-col gap-2 py-5 font-body text-label-sm text-inverse/70 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {site.legalName} · RUC {site.ruc}</p>
+      <p>Hecho en Perú · {site.slogan}</p>
+    </div>
+  </div>
+</footer>

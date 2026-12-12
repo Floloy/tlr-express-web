@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Tests and reports
+test-results/
+playwright-report/
+blob-report/
+reports/
+coverage/
+
+# Cloudflare
+.wrangler/
+
+# Local documentation
+/arquitectura.md
+/Guia web
+
+# Logs and OS cruft
+*.log
+.DS_Store
+Thumbs.db

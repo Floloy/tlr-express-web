@@ -1,0 +1,210 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { cargoSolutions, corridors, fleet, sectors, site } from '@/data/site';
+
+const breadcrumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Servicios y Flota', href: '/servicios/' },
+];
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Transporte terrestre de carga',
+    serviceType: 'Transporte de carga pesada y voluminosa',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: { '@type': 'Country', name: 'Perú' },
+    description:
+      'Transporte terrestre de carga seca, paletizada, maquinaria y carga consolidada desde Lima y Trujillo hacia destinos en todo el Perú.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Almacenaje y consolidación de carga',
+    serviceType: 'Almacenaje logístico',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: { '@type': 'Country', name: 'Perú' },
+    description:
+      'Recepción de mercadería en sede, consolidación de pedidos y coordinación de despachos para distribuidores y comercios.',
+  },
+];
+---
+
+<BaseLayout
+  title="Servicios y flota para carga pesada"
+  description="Furgones cerrados, plataformas y semirremolques para transporte de carga en Perú. Almacenaje y consolidación en Lima y Trujillo."
+  breadcrumbs={breadcrumbs}
+  jsonLd={serviceSchema}
+>
+  <section class="bg-primary-container py-gutter-xl text-white">
+    <div class="container-page flex flex-col gap-3">
+      <p class="eyebrow text-accent-soft">Servicios y flota</p>
+      <h1 class="text-display-md-mobile text-balance text-white md:text-display-md">
+        Servicios y flota para carga grande
+      </h1>
+      <p class="max-w-prose text-pretty font-body text-body-lg text-white/80">
+        Unidades para carga seca, maquinaria y despachos de gran volumen, con almacenaje y
+        consolidación en nuestras sedes de Lima y Trujillo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex max-w-2xl flex-col gap-2">
+        <p class="eyebrow">Flota</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Elige la unidad según tu carga
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          La unidad se define según el tipo de mercadería, el volumen y la ruta. Cuéntanos qué
+          necesitas trasladar y te proponemos la opción adecuada.
+        </p>
+      </div>
+
+      <div class="grid items-stretch gap-6 md:grid-cols-3">
+        {
+          fleet.map((unit) => (
+            <article class="card flex h-full flex-col overflow-hidden">
+              <img
+                src={unit.image}
+                width="800"
+                height="520"
+                alt={unit.imageAlt}
+                loading="lazy"
+                decoding="async"
+                class="h-52 w-full border-b border-outline object-cover"
+              />
+              <div class="flex flex-1 flex-col gap-4 p-6">
+                <header class="flex flex-col gap-1">
+                  <h3 class="text-title-lg text-primary">{unit.name}</h3>
+                  <p class="font-mono text-mono-md text-secondary">{unit.tagline}</p>
+                </header>
+                <p class="font-body text-body-md text-muted">{unit.description}</p>
+                <ul class="flex flex-col gap-2">
+                  {unit.bullets.map((bullet) => (
+                    <li class="flex items-start gap-2 font-body text-body-md text-ink">
+                      <Icon name="check" class="mt-0.5 size-4 shrink-0 text-whatsapp" />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/contacto/#cotizacion" class="btn btn-ghost btn-sm mt-auto w-full">
+                  Cotizar esta unidad
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="alert alert-info">
+        <strong class="font-label">Nota:</strong> las capacidades exactas de peso y volumen se confirman
+        al cotizar, según la unidad disponible y la ruta.
+      </p>
+    </div>
+  </section>
+
+  <section id="almacenaje" class="scroll-mt-24 border-y border-outline bg-surface-low py-section">
+    <div class="container-page grid items-center gap-gutter-xl lg:grid-cols-2">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">Almacenaje y consolidación</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Recibimos tu mercadería y preparamos el despacho
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          Si vendes al por mayor o despachas pedidos a distintas provincias, puedes enviar tu carga
+          a cualquiera de nuestras sedes. Ahí la recibimos, la consolidamos y coordinamos la salida.
+        </p>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            cargoSolutions.map((solution) => (
+              <li class="flex items-start gap-2 font-body text-body-md text-ink">
+                <Icon name="check" class="mt-0.5 size-4 shrink-0 text-whatsapp" />
+                {solution.title}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/contacto/#cotizacion" class="btn btn-primary">
+            Coordinar almacenaje
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+          <a href="/contacto/#sedes" class="btn btn-outline">Ver sedes</a>
+        </div>
+      </div>
+
+      <img
+        src="/img/hero-almacen.svg"
+        width="1600"
+        height="900"
+        alt="Ilustración de un almacén con palets, estanterías y montacargas"
+        loading="lazy"
+        decoding="async"
+        class="w-full rounded-panel border border-outline object-cover"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex max-w-2xl flex-col gap-2">
+        <p class="eyebrow">Cobertura</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Despachos desde Lima y Trujillo
+        </h2>
+        <p class="font-body text-body-lg text-muted">
+          Coordinamos rutas hacia las tres macro-regiones del país. La disponibilidad y el tiempo de
+          tránsito se confirman al cotizar según el destino y la fecha.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          corridors.map((corridor, index) => (
+            <div class="card flex flex-col gap-3 p-6">
+              <span class="flex size-11 items-center justify-center rounded-md bg-surface-mid text-secondary">
+                <Icon name={index === 0 ? 'route' : index === 1 ? 'map-pin' : 'truck'} class="size-5" />
+              </span>
+              <h3 class="text-title-lg text-primary">{corridor.name}</h3>
+              <p class="font-body text-body-md text-muted">{corridor.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-outline bg-surface-low py-section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex max-w-2xl flex-col gap-2">
+        <p class="eyebrow">A quién atendemos</p>
+        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
+          Negocios que mueven mercadería todos los días
+        </h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          sectors.map((sector) => (
+            <div class="card flex flex-col gap-1 p-5">
+              <h3 class="font-headline text-title-md text-primary">{sector.title}</h3>
+              <p class="font-body text-body-md text-muted">{sector.description}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex flex-wrap items-center gap-4 border-t border-outline pt-6">
+        <p class="font-body text-body-lg text-ink">
+          ¿No sabes qué unidad necesitas? Cuéntanos qué vas a mover y te orientamos.
+        </p>
+        <a href="/contacto/#cotizacion" class="btn btn-primary">
+          Cotizar mi carga
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

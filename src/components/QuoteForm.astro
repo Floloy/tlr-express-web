@@ -1,0 +1,406 @@
+---
+/**
+ * Quote request form.
+ *
+ * The browser validates with the same rules as the server (progressive
+ * enhancement only) and posts JSON to a configurable endpoint. Success is
+ * shown only after the endpoint confirms it persisted the request; there is
+ * no simulated success state.
+ */
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+import { CARGO_TYPES, DOC_TYPES, LIMITS } from '../../shared/validation';
+---
+
+<div class="card overflow-hidden">
+  <div class="border-b border-outline bg-surface-low px-gutter-lg py-5">
+    <h2 id="cotizacion-title" class="text-headline-md text-primary">Cotiza tu carga</h2>
+    <p class="mt-1 font-body text-body-md text-muted">
+      Completa los datos del envío. Te respondemos con la tarifa y la disponibilidad por el canal
+      que indiques.
+    </p>
+  </div>
+
+  <form
+    id="cotizacion"
+    class="scroll-mt-24 p-gutter-lg"
+    data-quote-form
+    data-endpoint={site.quoteEndpoint}
+    action={site.quoteEndpoint}
+    method="post"
+    novalidate
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="field" data-field="docType">
+        <label for="quote-doc-type" class="field-label">Tipo de documento</label>
+        <select id="quote-doc-type" name="docType" class="select" required aria-required="true">
+          <option value="">Selecciona una opción</option>
+          {DOC_TYPES.map((type) => <option value={type}>{type}</option>)}
+        </select>
+      </div>
+
+      <div class="field" data-field="docNumber">
+        <label for="quote-doc-number" class="field-label">Número de documento</label>
+        <input
+          id="quote-doc-number"
+          name="docNumber"
+          type="text"
+          class="input"
+          maxlength={LIMITS.doc}
+          autocomplete="off"
+          inputmode="numeric"
+          required
+          aria-required="true"
+        />
+        <p class="field-hint">DNI (8 dígitos) o RUC (11 dígitos).</p>
+      </div>
+
+      <div class="field sm:col-span-2" data-field="name">
+        <label for="quote-name" class="field-label">Nombre completo o razón social</label>
+        <input
+          id="quote-name"
+          name="name"
+          type="text"
+          class="input"
+          maxlength={LIMITS.name}
+          autocomplete="name"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field" data-field="phone">
+        <label for="quote-phone" class="field-label">Teléfono</label>
+        <input
+          id="quote-phone"
+          name="phone"
+          type="tel"
+          class="input"
+          maxlength={LIMITS.phone}
+          autocomplete="tel"
+          inputmode="tel"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="quote-email" class="field-label">Correo electrónico</label>
+        <input
+          id="quote-email"
+          name="email"
+          type="email"
+          class="input"
+          maxlength={LIMITS.email}
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field sm:col-span-2" data-field="cargoType">
+        <label for="quote-cargo" class="field-label">Tipo de carga</label>
+        <select id="quote-cargo" name="cargoType" class="select" required aria-required="true">
+          <option value="">Selecciona una opción</option>
+          {CARGO_TYPES.map((type) => <option value={type}>{type}</option>)}
+        </select>
+      </div>
+
+      <div class="field" data-field="origin">
+        <label for="quote-origin" class="field-label">Origen</label>
+        <input
+          id="quote-origin"
+          name="origin"
+          type="text"
+          class="input"
+          maxlength={LIMITS.location}
+          placeholder="Ciudad, distrito o sede"
+          autocomplete="address-level2"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field" data-field="destination">
+        <label for="quote-destination" class="field-label">Destino</label>
+        <input
+          id="quote-destination"
+          name="destination"
+          type="text"
+          class="input"
+          maxlength={LIMITS.location}
+          placeholder="Ciudad o distrito de entrega"
+          autocomplete="address-level2"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field sm:col-span-2" data-field="merchandise">
+        <label for="quote-merchandise" class="field-label">Descripción de la mercadería</label>
+        <textarea
+          id="quote-merchandise"
+          name="merchandise"
+          class="textarea"
+          maxlength={LIMITS.merchandise}
+          placeholder="Qué vas a transportar, cantidad de bultos o palets y si requiere algún cuidado especial."
+          required
+          aria-required="true"></textarea>
+      </div>
+
+      <div class="field" data-field="weight">
+        <label for="quote-weight" class="field-label">
+          Peso aproximado <span class="font-body text-label-sm text-muted">(opcional)</span>
+        </label>
+        <input
+          id="quote-weight"
+          name="weight"
+          type="text"
+          class="input"
+          maxlength="60"
+          placeholder="Ej.: 2 toneladas"
+          inputmode="decimal"
+        />
+      </div>
+
+      <div class="field" data-field="notes">
+        <label for="quote-notes" class="field-label">
+          Información adicional <span class="font-body text-label-sm text-muted">(opcional)</span>
+        </label>
+        <input
+          id="quote-notes"
+          name="notes"
+          type="text"
+          class="input"
+          maxlength={LIMITS.notes}
+          placeholder="Fecha estimada, requisitos de recojo, etc."
+        />
+      </div>
+    </div>
+
+    <div class="sr-only absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="quote-website">No completar este campo</label>
+      <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="mt-5 flex flex-col gap-3" data-field="consent">
+      <label class="checkbox-row cursor-pointer">
+        <input id="quote-consent" name="consent" type="checkbox" class="checkbox" required />
+        <span class="font-body text-body-md text-muted">
+          He leído y acepto la
+          <a href="/privacidad/" class="font-label text-secondary underline hover:text-primary">
+            política de privacidad
+          </a>
+          y autorizo el uso de mis datos para responder esta solicitud de cotización.
+        </span>
+      </label>
+    </div>
+
+    <div data-form-status class="mt-4 empty:hidden"></div>
+
+    <div class="mt-5 flex flex-col gap-3 border-t border-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-body text-label-sm text-muted">
+        <span class="text-error" aria-hidden="true">*</span> Campos obligatorios. No compartimos tus
+        datos con terceros ajenos al servicio.
+      </p>
+      <button type="submit" class="btn btn-primary shrink-0" data-submit>
+        <span data-submit-label>Enviar solicitud</span>
+        <Icon name="arrow-right" class="size-4" />
+      </button>
+    </div>
+  </form>
+
+  <div data-quote-success hidden class="p-gutter-lg" tabindex="-1">
+    <div class="alert alert-success flex items-start gap-3" role="status">
+      <Icon name="check" class="mt-0.5 size-5 shrink-0" />
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-label-lg">Recibimos tu solicitud de cotización.</p>
+        <p>
+          Nuestro equipo revisará la información y te contactará al correo o teléfono indicado. Si
+          tu envío es urgente, acércate a una de nuestras sedes.
+        </p>
+        <p data-quote-reference class="hidden font-mono text-mono-md"></p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm mt-4" data-quote-again>
+      Enviar otra solicitud
+    </button>
+  </div>
+</div>
+
+<script>
+  import { validateQuote } from '../../shared/validation';
+
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+
+  if (form) {
+    const endpoint = form.dataset.endpoint || '/api/quote';
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const successPanel = form.parentElement?.querySelector<HTMLElement>('[data-quote-success]');
+    const reference = form.parentElement?.querySelector<HTMLElement>('[data-quote-reference]');
+    const again = form.parentElement?.querySelector<HTMLButtonElement>('[data-quote-again]');
+    const originalLabel = submitLabel?.textContent ?? 'Enviar solicitud';
+
+    type Raw = Record<string, unknown>;
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-field-error]').forEach((node) => node.remove());
+      form.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((field) => {
+        field.removeAttribute('aria-invalid');
+        const original = field.dataset.originalDescribedby;
+        if (original) {
+          field.setAttribute('aria-describedby', original);
+          delete field.dataset.originalDescribedby;
+        } else {
+          field.removeAttribute('aria-describedby');
+        }
+      });
+      if (status) {
+        status.innerHTML = '';
+        status.className = 'mt-4 empty:hidden';
+      }
+    };
+
+    const setStatus = (message: string, kind: 'error' | 'success' | 'info') => {
+      if (!status) return;
+      const classes =
+        kind === 'error'
+          ? 'alert alert-error'
+          : kind === 'success'
+            ? 'alert alert-success'
+            : 'alert alert-info';
+      status.className = `mt-4 ${classes}`;
+      status.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+      status.textContent = message;
+    };
+
+    const showFieldErrors = (errors: Record<string, string>) => {
+      const focusTargets: HTMLElement[] = [];
+
+      Object.entries(errors).forEach(([name, message]) => {
+        const wrapper = form.querySelector<HTMLElement>(`[data-field="${name}"]`);
+        const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
+        if (!wrapper || !field) return;
+
+        field.setAttribute('aria-invalid', 'true');
+
+        if (!field.dataset.originalDescribedby) {
+          const current = field.getAttribute('aria-describedby') ?? '';
+          field.dataset.originalDescribedby = current;
+        }
+        const describedBy = field.dataset.originalDescribedby;
+        const errorId = `quote-${name}-error`;
+        field.setAttribute('aria-describedby', [describedBy, errorId].filter(Boolean).join(' '));
+
+        const node = document.createElement('p');
+        node.id = errorId;
+        node.className = 'field-error';
+        node.dataset.fieldError = 'true';
+        node.textContent = message;
+        wrapper.appendChild(node);
+
+        if (focusTargets.length === 0) focusTargets.push(field);
+      });
+
+      focusTargets[0]?.focus();
+    };
+
+    const collect = (): Raw => {
+      const raw: Raw = {};
+      const data = new FormData(form);
+      data.forEach((value, key) => {
+        if (key === 'consent') return;
+        raw[key] = value;
+      });
+      raw.consent = form.querySelector<HTMLInputElement>('[name="consent"]')?.checked === true;
+      return raw;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const result = validateQuote(collect());
+      if (!result.ok) {
+        showFieldErrors(result.errors);
+        setStatus('Revisa los campos marcados para continuar.', 'error');
+        return;
+      }
+
+      if (submit) {
+        submit.disabled = true;
+        submit.setAttribute('aria-busy', 'true');
+      }
+      if (submitLabel) submitLabel.textContent = 'Enviando…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(result.data),
+        });
+
+        const payload = (await response.json().catch(() => null)) as
+          | { ok?: boolean; errors?: Record<string, string>; error?: string; reference?: string }
+          | null;
+
+        if (!response.ok || !payload?.ok) {
+          if (payload?.errors) showFieldErrors(payload.errors);
+          const fallback =
+            response.status === 429
+              ? 'Recibimos demasiadas solicitudes desde tu conexión. Espera unos minutos y vuelve a intentarlo.'
+              : response.status === 503
+                ? 'El formulario todavía no está habilitado en el servidor. Escríbenos por otro canal o acércate a una sede.'
+                : 'No pudimos enviar tu solicitud. Inténtalo nuevamente en unos minutos.';
+          setStatus(payload?.error || fallback, 'error');
+          return;
+        }
+
+        form.hidden = true;
+        if (successPanel) {
+          successPanel.hidden = false;
+          if (reference) {
+            if (payload?.reference) {
+              reference.textContent = `Referencia: ${payload.reference}`;
+              reference.hidden = false;
+            } else {
+              reference.hidden = true;
+            }
+          }
+          successPanel.focus();
+        }
+        form.reset();
+      } catch {
+        setStatus(
+          'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo otra vez.',
+          'error',
+        );
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.removeAttribute('aria-busy');
+        }
+        if (submitLabel) submitLabel.textContent = originalLabel;
+      }
+    });
+
+    again?.addEventListener('click', () => {
+      if (!successPanel) return;
+      successPanel.hidden = true;
+      form.hidden = false;
+      clearErrors();
+      form.querySelector<HTMLElement>('input, select, textarea')?.focus();
+    });
+
+    form.addEventListener('input', (event) => {
+      const field = event.target as HTMLElement;
+      if (!field.matches('[aria-invalid="true"]')) return;
+      field.removeAttribute('aria-invalid');
+      const wrapper = field.closest<HTMLElement>('[data-field]');
+      wrapper?.querySelector('[data-field-error]')?.remove();
+    });
+  }
+</script>

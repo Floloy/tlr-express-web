@@ -1,0 +1,155 @@
+---
+/**
+ * Base layout: document head (SEO, Open Graph, JSON-LD), skip link, shared
+ * header/footer and the two global overlays.
+ */
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import FloatingContact from '@/components/FloatingContact.astro';
+import CookieBanner from '@/components/CookieBanner.astro';
+import { site, sedes, mailtoHref, telHref } from '@/data/site';
+
+interface Breadcrumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  /** Set on utility pages that should stay out of search results. */
+  noindex?: boolean;
+  ogImage?: string;
+  breadcrumbs?: Breadcrumb[];
+  /** Extra schema.org nodes appended after the default Organization node. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, noindex = false, ogImage = '/img/og-default.png', breadcrumbs, jsonLd } =
+  Astro.props;
+
+const fullTitle = title.includes('TLR Express') ? title : `${title} | TLR Express`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://tlrexpress.pe').href;
+const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://tlrexpress.pe').href;
+
+const email = mailtoHref();
+const phone = telHref();
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: new URL('/img/LOGO-1-TLR.png', Astro.site ?? 'https://tlrexpress.pe').href,
+  slogan: site.slogan,
+  foundingDate: String(site.foundedYear),
+  taxID: site.ruc,
+  description: site.description,
+  areaServed: { '@type': 'Country', name: 'Perú' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lima',
+    addressRegion: 'La Libertad',
+    addressCountry: 'PE',
+  },
+  location: sedes.map((sede) => ({
+    '@type': 'Place',
+    name: `${site.name} — ${sede.name}`,
+    address: {
+      '@type': 'PostalAddress',
+      ...(sede.addressLines[0] && { streetAddress: sede.addressLines[0] }),
+      addressLocality:
+        sede.id === 'lima' ? 'Lima' : sede.id === 'trujillo' ? 'Trujillo' : 'El Porvenir',
+      addressRegion: sede.id === 'lima' ? 'Lima' : 'La Libertad',
+      addressCountry: 'PE',
+    },
+  })),
+  ...((email || phone) && {
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        areaServed: 'PE',
+        availableLanguage: ['es'],
+        ...(phone && { telephone: site.phone }),
+        ...(email && { email: site.email }),
+      },
+    ],
+  }),
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: 'es-PE',
+  publisher: { '@id': `${site.url}/#organization` },
+};
+
+const breadcrumbList =
+  breadcrumbs && breadcrumbs.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.href, Astro.site ?? 'https://tlrexpress.pe').href,
+        })),
+      }
+    : null;
+
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schema = [organization, website, ...(breadcrumbList ? [breadcrumbList] : []), ...extraNodes];
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#001c5d" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" type="application/xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TLR Express — transporte de carga en Perú" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+    <Header />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingContact />
+    <CookieBanner />
+  </body>
+</html>

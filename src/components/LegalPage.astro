@@ -1,0 +1,59 @@
+---
+/**
+ * Shared shell for legal documents: consistent hero, update date, review notice
+ * and readable measure. The page content itself is passed as the default slot.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** ISO date shown as "Última actualización". */
+  updated: string;
+  intro: string;
+  breadcrumbs: { name: string; href: string }[];
+  /** Hide the "pending legal review" notice once counsel signs off. */
+  reviewPending?: boolean;
+}
+
+const { title, description, updated, intro, breadcrumbs, reviewPending = true } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('es-PE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${updated}T00:00:00Z`));
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <section class="bg-primary-container py-gutter-xl text-white">
+    <div class="container-page flex flex-col gap-3">
+      <p class="eyebrow text-accent-soft">Información legal</p>
+      <h1 class="text-display-md-mobile text-balance text-white md:text-display-md">{title}</h1>
+      <p class="max-w-prose text-pretty font-body text-body-lg text-white/80">{intro}</p>
+      <p class="font-body text-label-sm text-white/60">Última actualización: {formattedDate}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      {
+        reviewPending && (
+          <div class="alert alert-warning mb-8 flex items-start gap-3" role="note">
+            <Icon name="info" class="mt-0.5 size-5 shrink-0" />
+            <p>
+              <strong class="font-label">Documento en revisión.</strong> Este texto describe el
+              tratamiento actual de datos del sitio, pero debe ser validado por asesoría legal antes
+              de considerarse la versión definitiva.
+            </p>
+          </div>
+        )
+      }
+      <div class="prose-legal">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
