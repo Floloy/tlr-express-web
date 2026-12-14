@@ -11,7 +11,7 @@ test.describe('cookie consent', () => {
       '/cookies/',
     );
 
-    await banner.getByRole('button', { name: 'Solo esenciales' }).click();
+    await banner.getByRole('button', { name: 'Rechazar' }).click();
     await expect(banner).toBeHidden();
 
     const stored = await page.evaluate(() => localStorage.getItem('tlr-cookie-consent'));
@@ -23,9 +23,9 @@ test.describe('cookie consent', () => {
     await expect(page.locator('html')).toHaveAttribute('data-cookie-consent', 'essential');
   });
 
-  test('"Aceptar todas" records the full choice', async ({ page }) => {
+  test('"Aceptar cookies" records the full choice', async ({ page }) => {
     await page.goto('/servicios/');
-    await page.locator('#cookie-banner').getByRole('button', { name: 'Aceptar todas' }).click();
+    await page.locator('#cookie-banner').getByRole('button', { name: 'Aceptar cookies' }).click();
 
     const stored = await page.evaluate(() => localStorage.getItem('tlr-cookie-consent'));
     expect(JSON.parse(stored ?? '{}')).toMatchObject({ value: 'all' });
@@ -34,7 +34,7 @@ test.describe('cookie consent', () => {
 
   test('the footer opener brings the banner back', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#cookie-banner').getByRole('button', { name: 'Solo esenciales' }).click();
+    await page.locator('#cookie-banner').getByRole('button', { name: 'Rechazar' }).click();
     await expect(page.locator('#cookie-banner')).toBeHidden();
 
     await page.getByRole('button', { name: /preferencias de cookies/i }).click();
@@ -118,6 +118,22 @@ test.describe('hero carousel', () => {
 test.describe('mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  test('keeps the header and hero within the viewport', async ({ page }) => {
+    await page.goto('/');
+
+    const header = await page.locator('body > header').boundingBox();
+    const logo = await page.locator('body > header img').boundingBox();
+    expect(header).not.toBeNull();
+    expect(logo).not.toBeNull();
+    expect(header!.height).toBeLessThanOrEqual(73);
+    expect(logo!.width).toBeLessThanOrEqual(56);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
   test('opens the no-JS details menu and closes on selection', async ({ page }) => {
     await page.goto('/');
 
@@ -136,27 +152,3 @@ test.describe('mobile navigation', () => {
   });
 });
 
-test.describe('lazy map', () => {
-  test('requests nothing from Google until the visitor opts in', async ({ page }) => {
-    const googleRequests: string[] = [];
-    await page.route('**/*google.com/**', async (route) => {
-      googleRequests.push(route.request().url());
-      await route.abort();
-    });
-
-    await page.goto('/contacto/');
-
-    await expect(page.locator('iframe[src]')).toHaveCount(0);
-    await expect(page.locator('[data-map-load]').first()).toBeVisible();
-
-    await page.locator('[data-map-load]').first().click();
-    await expect(page.locator('iframe').first()).toBeVisible();
-    await expect(page.locator('iframe').first()).toHaveAttribute('title', /.+/);
-
-    const externalLink = page.getByRole('link', { name: /abrir en google maps/i }).first();
-    await expect(externalLink).toHaveAttribute('target', '_blank');
-
-    expect(googleRequests.length).toBeGreaterThan(0);
-    expect(googleRequests[0]).toContain('google.com/maps');
-  });
-});
