@@ -1,0 +1,195 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+
+const breadcrumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Nosotros', href: '/nosotros/' },
+];
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Sobre Nosotros — ${site.name}`,
+  url: new URL('/nosotros/', site.url).href,
+  mainEntity: { '@id': `${site.url}/#organization` },
+  description:
+    'Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express): desde 2008 en transporte terrestre de carga pesada, voluminosa y almacenaje desde Lima y Trujillo hacia todo el Perú.',
+};
+
+const pillars = [
+  {
+    icon: 'shield' as const,
+    title: 'Estiba y resguardo seguro',
+    description:
+      'Personal capacitado en carga paletizada, sacos, fardos, carga seca y maquinaria para proteger tu mercadería durante todo el trayecto.',
+  },
+  {
+    icon: 'clock' as const,
+    title: 'Cumplimiento en horarios',
+    description:
+      'Coordinación planificada bajo nuestro compromiso de entrega a tiempo, para que tus pedidos en Lima, Trujillo y provincias lleguen según lo acordado.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'Trato directo sin rodeos',
+    description:
+      'Coordinas directamente con el equipo que opera tu carga por WhatsApp o en nuestras sedes de Lima, Trujillo y Trujillo - El Porvenir.',
+  },
+];
+---
+
+<BaseLayout
+  title="Nosotros — Transporte de carga pesada"
+  description="Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express). Desde 2008 moviendo carga pesada, voluminosa y consolidada desde Lima y Trujillo hacia todo el Perú."
+  breadcrumbs={breadcrumbs}
+  jsonLd={aboutSchema}
+>
+  <!-- Cabecera Nosotros -->
+  <section class="bg-primary-container py-gutter-xl text-white">
+    <div class="container-page flex flex-col gap-3">
+      <p class="eyebrow text-accent-soft">Nosotros</p>
+      <h1 class="text-display-md-mobile text-balance text-white md:text-display-md">
+        Sobre Nosotros
+      </h1>
+      <p class="max-w-prose text-pretty font-body text-body-lg text-white/80">
+        En {site.legalName} ({site.name}) impulsamos el crecimiento de microempresarios, comercios y
+        distribuidoras moviendo carga grande con puntualidad y trato directo desde {site.foundedYear}.
+      </p>
+    </div>
+  </section>
+
+  <!-- Historia y Enfoque -->
+  <section class="section">
+    <div class="container-page grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+      <div class="flex flex-col gap-4 lg:col-span-6">
+        <p class="eyebrow">Desde {site.foundedYear} en ruta nacional</p>
+        <h2 class="text-headline-lg-mobile text-balance text-primary md:text-headline-lg">
+          Especialistas en carga pesada para el comercio peruano
+        </h2>
+        <p class="text-pretty font-body text-body-lg text-muted">
+          Nacimos en {site.foundedYear} con un propósito claro: ofrecer a microempresarios,
+          distribuidores mayoristas, importadores y talleres industriales un servicio de transporte
+          terrestre de carga por carretera sin burocracia, con tarifas claras y comunicación directa
+          con quien coordina tu ruta.
+        </p>
+        <p class="text-pretty font-body text-body-md text-muted">
+          Como {site.legalName} (RUC {site.ruc}), operamos en el transporte de carga pesada y
+          voluminosa, almacenaje y consolidación desde nuestras sedes estratégicas en Lima, Trujillo
+          y Trujillo - El Porvenir, despachando en furgones cerrados, plataformas abiertas y
+          semirremolques hacia todo el Perú.
+        </p>
+
+        <dl class="mt-2 grid grid-cols-1 gap-4 border-t border-outline pt-4 sm:grid-cols-3">
+          <div class="flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-muted">En operación</dt>
+            <dd class="font-headline text-title-lg text-primary">Desde {site.foundedYear}</dd>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-muted">Presencia</dt>
+            <dd class="font-headline text-title-lg text-primary">Lima y Trujillo</dd>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-muted">RUC formal</dt>
+            <dd class="font-mono text-mono-md text-primary">{site.ruc}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-lg border border-outline bg-white">
+          <img
+            src="/img/hero-ruta.svg"
+            width="1600"
+            height="900"
+            alt="Flota de camiones TLR Express en ruta nacional entre Lima y Trujillo"
+            loading="lazy"
+            decoding="async"
+            class="h-80 w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión y Visión -->
+  <section class="border-y border-outline bg-surface-low py-section">
+    <div class="container-page grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+      <article class="card flex h-full flex-col gap-3 p-gutter-xl">
+        <div class="flex items-center gap-3">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-surface-mid text-secondary">
+            <Icon name="route" class="size-5" />
+          </span>
+          <h2 class="font-headline text-headline-md text-primary">Nuestra Misión</h2>
+        </div>
+        <p class="text-pretty font-body text-body-lg text-muted">
+          Brindar transporte terrestre seguro, puntual y accesible para cargas grandes, voluminosas
+          y consolidadas, acompañando a cada microempresario y empresa desde la recepción en Lima y
+          Trujillo hasta la entrega final en destino.
+        </p>
+      </article>
+
+      <article class="card flex h-full flex-col gap-3 p-gutter-xl">
+        <div class="flex items-center gap-3">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-surface-mid text-secondary">
+            <Icon name="building" class="size-5" />
+          </span>
+          <h2 class="font-headline text-headline-md text-primary">Nuestra Visión</h2>
+        </div>
+        <p class="text-pretty font-body text-body-lg text-muted">
+          Ser el operador logístico de referencia en el corredor Lima–Trujillo y a nivel nacional
+          para el comercio mayorista y la industria peruana, reconocidos por la confiabilidad de
+          nuestra flota y la cercanía de nuestra atención.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pilares de trabajo -->
+  <section class="section">
+    <div class="container-page flex flex-col gap-gutter-xl">
+      <div class="flex max-w-2xl flex-col gap-2">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="text-headline-lg-mobile text-balance text-primary md:text-headline-lg">
+          Por qué los microempresarios nos eligen
+        </h2>
+        <p class="text-pretty font-body text-body-lg text-muted">
+          Cuidamos tu mercadería como parte fundamental de tu capital de trabajo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+        {
+          pillars.map((pillar) => (
+            <article class="card flex h-full flex-col gap-3 p-6">
+              <span class="flex size-11 items-center justify-center rounded-md bg-surface-mid text-secondary">
+                <Icon name={pillar.icon} class="size-5" />
+              </span>
+              <h3 class="font-headline text-title-lg text-primary">{pillar.title}</h3>
+              <p class="font-body text-body-md text-muted">{pillar.description}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="card flex flex-col items-start justify-between gap-4 bg-surface-low p-6 md:flex-row md:items-center md:p-8">
+        <div class="flex max-w-xl flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-primary">
+            ¿Listo para coordinar tu próximo despacho?
+          </h2>
+          <p class="font-body text-body-md text-muted">
+            Cotiza tu carga en línea o coordina atención directa en nuestras sedes de Lima y Trujillo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/contacto/#sedes" class="btn btn-primary">
+            Ver sedes y contacto
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+          <a href="/servicios/" class="btn btn-ghost">Ver servicios y flota</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

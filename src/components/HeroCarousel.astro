@@ -26,8 +26,7 @@ const slides: Slide[] = [
       'Trasladamos mercadería, maquinaria y carga paletizada desde Lima y Trujillo hacia todo el Perú, con coordinación directa de cada despacho.',
     image: '/img/hero-ruta.svg',
     alt: 'Ilustración de un camión de carga TLR Express en una ruta nacional al atardecer',
-    primary: { href: '/contacto/#cotizacion', label: 'Cotizar mi carga' },
-    secondary: { href: '/servicios/', label: 'Ver servicios y flota' },
+    primary: { href: '/servicios/', label: 'Ver servicios y flota' },
   },
   {
     eyebrow: 'Almacenaje y consolidación',
@@ -91,7 +90,7 @@ const total = slides.length;
             <div class="relative z-10 w-full py-2 pb-6 text-white md:py-10 md:pb-12">
               <div class="mx-auto flex w-full flex-col px-10 md:px-16">
                 <div class="flex max-w-xl flex-col gap-1 md:max-w-2xl md:gap-4">
-                  <span class="chip w-fit px-2 py-0.5 text-[9px] leading-3 bg-accent text-primary md:px-3 md:py-1 md:text-label-sm">
+                  <span class="chip w-fit bg-accent-soft px-2 py-0.5 text-[9px] leading-3 text-[#102B67] md:px-3 md:py-1 md:text-label-sm">
                     <Icon name="truck" class="size-4" />
                     {slide.eyebrow}
                   </span>
@@ -153,7 +152,7 @@ const total = slides.length;
           data-current={String(index === 0)}
           aria-label={`Ir a la diapositiva ${index + 1}: ${slide.eyebrow}`}
           aria-current={index === 0 ? 'true' : 'false'}
-          class="h-1 w-3.5 cursor-pointer rounded-none bg-white/60 transition-[width,background-color] hover:bg-white data-[current=true]:w-5 data-[current=true]:bg-accent md:h-2.5 md:w-7 md:data-[current=true]:w-10"
+          class="h-1 w-3.5 cursor-pointer rounded-none bg-[#B9CCFF] transition-[width,background-color] hover:bg-[#B9CCFF]/80 data-[current=true]:w-5 data-[current=true]:bg-accent md:h-2.5 md:w-7 md:data-[current=true]:w-10"
         />
       ))
     }

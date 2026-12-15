@@ -9,7 +9,7 @@
  */
 import Icon from './Icon.astro';
 import { site } from '@/data/site';
-import { CARGO_TYPES, DOC_TYPES, LIMITS } from '../../shared/validation';
+import { DOC_TYPES, LIMITS } from '../../shared/validation';
 ---
 
 <div class="card overflow-hidden">
@@ -99,14 +99,6 @@ import { CARGO_TYPES, DOC_TYPES, LIMITS } from '../../shared/validation';
         />
       </div>
 
-      <div class="field sm:col-span-2" data-field="cargoType">
-        <label for="quote-cargo" class="field-label">Tipo de carga</label>
-        <select id="quote-cargo" name="cargoType" class="select" required aria-required="true">
-          <option value="">Selecciona una opción</option>
-          {CARGO_TYPES.map((type) => <option value={type}>{type}</option>)}
-        </select>
-      </div>
-
       <div class="field" data-field="origin">
         <label for="quote-origin" class="field-label">Origen</label>
         <input
@@ -150,21 +142,35 @@ import { CARGO_TYPES, DOC_TYPES, LIMITS } from '../../shared/validation';
       </div>
 
       <div class="field" data-field="weight">
-        <label for="quote-weight" class="field-label">
-          Peso aproximado <span class="font-body text-label-sm text-muted">(opcional)</span>
-        </label>
+        <label for="quote-weight" class="field-label">Peso aproximado</label>
         <input
           id="quote-weight"
           name="weight"
           type="text"
           class="input"
           maxlength="60"
-          placeholder="Ej.: 2 toneladas"
+          placeholder="Ej.: 50 kg o 2 toneladas"
           inputmode="decimal"
+          required
+          aria-required="true"
         />
       </div>
 
-      <div class="field" data-field="notes">
+      <div class="field" data-field="dimensions">
+        <label for="quote-dimensions" class="field-label">Medidas (dimensiones del paquete)</label>
+        <input
+          id="quote-dimensions"
+          name="dimensions"
+          type="text"
+          class="input"
+          maxlength="120"
+          placeholder="Ej.: 60 × 40 × 40 cm (largo × ancho × alto)"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field sm:col-span-2" data-field="notes">
         <label for="quote-notes" class="field-label">
           Información adicional <span class="font-body text-label-sm text-muted">(opcional)</span>
         </label>
@@ -174,7 +180,7 @@ import { CARGO_TYPES, DOC_TYPES, LIMITS } from '../../shared/validation';
           type="text"
           class="input"
           maxlength={LIMITS.notes}
-          placeholder="Fecha estimada, requisitos de recojo, etc."
+          placeholder="Fecha estimada, sede de recepción, etc."
         />
       </div>
     </div>

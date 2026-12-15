@@ -1,6 +1,7 @@
 ---
 import LegalPage from '@/components/LegalPage.astro';
 import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
 
 const breadcrumbs = [
   { name: 'Inicio', href: '/' },
@@ -11,7 +12,7 @@ const breadcrumbs = [
 <LegalPage
   title="Política de cookies"
   description="Política de cookies y almacenamiento local del sitio de TLR Express: solo usamos almacenamiento esencial, no hay analítica ni publicidad, y los mapas se cargan solo cuando los solicitas."
-  updated="2026-12-12"
+  updated="2026-12-15"
   intro="Qué cookies y almacenamiento local usa este sitio, para qué sirven y cómo puedes cambiar tu preferencia en cualquier momento."
   breadcrumbs={breadcrumbs}
 >
@@ -66,10 +67,11 @@ const breadcrumbs = [
     próxima visita.
   </p>
 
-  <h2>5. Cambios en esta política</h2>
+  <h2>5. Cambios en esta política y contacto</h2>
   <p>
     Si en el futuro incorporamos herramientas que requieran cookies no esenciales, actualizaremos
     esta política y solicitaremos tu consentimiento antes de activarlas. La fecha de última
-    actualización aparece al inicio del documento.
+    actualización aparece al inicio del documento. Si tienes consultas sobre el uso de cookies,
+    puedes escribirnos a <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 </LegalPage>

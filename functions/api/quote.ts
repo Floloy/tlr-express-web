@@ -37,6 +37,7 @@ function emailHtml(data: {
   destination: string;
   merchandise: string;
   weight: string;
+  dimensions: string;
   notes: string;
   reference: string;
 }): string {
@@ -46,11 +47,12 @@ function emailHtml(data: {
     ['Documento', `${data.docType} ${data.docNumber}`],
     ['Teléfono', data.phone],
     ['Correo', data.email],
-    ['Tipo de carga', data.cargoType],
+    ...(data.cargoType ? ([['Tipo de carga', data.cargoType]] as Array<[string, string]>) : []),
     ['Origen', data.origin],
     ['Destino', data.destination],
     ['Mercadería', data.merchandise],
     ['Peso aproximado', data.weight || '—'],
+    ['Medidas (dimensiones)', data.dimensions || '—'],
     ['Información adicional', data.notes || '—'],
   ];
 
@@ -131,12 +133,12 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
           data.name,
           data.phone,
           data.email,
-          data.cargoType,
+          data.cargoType || 'General',
           data.origin,
           data.destination,
           data.merchandise,
           data.weight,
-          data.notes,
+          data.notes ? `Medidas: ${data.dimensions}\n${data.notes}` : `Medidas: ${data.dimensions}`,
           await hashIp(ip),
         )
         .run();

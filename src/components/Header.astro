@@ -4,42 +4,19 @@
  * a CSS-only mobile menu built on <details> so it still works with no JS.
  */
 import BrandLogo from './BrandLogo.astro';
-import { nav } from '@/data/site';
+import { nav, site, telHref, whatsappHref } from '@/data/site';
 
 const pathname = Astro.url.pathname;
 const isCurrent = (match: string) =>
   match === '/' ? pathname === '/' : pathname.startsWith(match);
+
+const whatsappUrl = whatsappHref('Hola TLR Express, quiero consultar por un envío de carga.');
+const phoneHref = whatsappUrl ?? telHref();
 ---
 
 <header class="sticky top-0 z-40 border-b border-outline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-  <div class="container-page flex h-[72px] items-center justify-between gap-3">
-    <a href="/" class="flex shrink-0 items-center gap-gutter-sm rounded-sm">
-      <span class="sr-only sm:hidden">TLR Express, ir al inicio</span>
-      <BrandLogo class="h-14 w-14 object-contain sm:h-[118px] sm:w-[118px]" />
-    </a>
-
-    <nav aria-label="Navegación principal" class="hidden items-center gap-gutter-xl md:flex">
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isCurrent(item.match) ? 'page' : undefined}
-            class:list={[
-              'font-label text-label-lg transition-colors hover:text-primary',
-              isCurrent(item.match)
-                ? 'border-b-2 border-secondary pb-1 text-secondary'
-                : 'text-ink',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
+  <div class="container-page flex h-[72px] items-center justify-between gap-3 min-[1921px]:max-w-none min-[1921px]:px-[184px]">
     <div class="flex shrink-0 items-center gap-2">
-      <a href="/contacto/" class="btn btn-primary btn-sm whitespace-nowrap">Cotizar carga</a>
-
       <details class="group md:hidden">
         <summary
           class="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-md border border-outline text-primary transition-colors hover:bg-surface-mid [&::-webkit-details-marker]:hidden"
@@ -97,6 +74,109 @@ const isCurrent = (match: string) =>
           </ul>
         </nav>
       </details>
+
+      <a href="/" class="flex shrink-0 items-center gap-gutter-sm rounded-sm">
+        <span class="sr-only sm:hidden">TLR Express, ir al inicio</span>
+        <BrandLogo class="h-14 w-14 object-contain sm:h-[130px] sm:w-[130px]" />
+      </a>
+    </div>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-gutter-xl md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.match) ? 'page' : undefined}
+            class:list={[
+              'font-label text-label-lg transition-colors hover:text-primary',
+              isCurrent(item.match)
+                ? 'border-b-2 border-secondary pb-1 text-secondary'
+                : 'text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <span class="hidden font-label text-label-lg font-semibold text-[#002B7A] lg:inline">
+        Escribenos
+      </span>
+      {
+        phoneHref && (
+          <a
+            href={phoneHref}
+            target={whatsappUrl ? '_blank' : undefined}
+            rel={whatsappUrl ? 'noopener noreferrer' : undefined}
+            aria-label={`WhatsApp ${site.phone}`}
+            class="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-whatsapp px-2.5 font-label text-label-sm text-white transition-colors hover:bg-whatsapp-dark sm:h-10 sm:px-3.5 sm:text-label-lg"
+          >
+            <svg class="size-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.688-.141.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+            </svg>
+            <span class="hidden min-[460px]:inline">{site.phone}</span>
+          </a>
+        )
+      }
+
+      <a
+        href={site.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook de TLR Express"
+        title="Facebook"
+        class="inline-flex size-9 items-center justify-center rounded-md transition-transform hover:scale-105 sm:size-10"
+      >
+        <img
+          src="/img/facebook.svg"
+          alt=""
+          width="36"
+          height="36"
+          loading="eager"
+          decoding="async"
+          class="size-8 sm:size-9"
+        />
+      </a>
+
+      <a
+        href={site.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram de TLR Express"
+        title="Instagram"
+        class="inline-flex size-9 items-center justify-center rounded-md transition-transform hover:scale-105 sm:size-10"
+      >
+        <img
+          src="/img/instagram.svg"
+          alt=""
+          width="36"
+          height="36"
+          loading="eager"
+          decoding="async"
+          class="size-8 sm:size-9"
+        />
+      </a>
+
+      <a
+        href={site.tiktok}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok de TLR Express"
+        title="TikTok"
+        class="inline-flex size-9 items-center justify-center rounded-md transition-transform hover:scale-105 sm:size-10"
+      >
+        <img
+          src="/img/tiktok.svg"
+          alt=""
+          width="36"
+          height="36"
+          loading="eager"
+          decoding="async"
+          class="size-8 sm:size-9"
+        />
+      </a>
     </div>
   </div>
 </header>

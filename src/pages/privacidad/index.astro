@@ -11,17 +11,17 @@ const breadcrumbs = [
 <LegalPage
   title="Política de privacidad"
   description="Política de privacidad de TLR Express (Transportes & Servicios Los Reyes S.A.C.): qué datos personales tratamos, con qué finalidad y cómo ejercer tus derechos conforme a la Ley N.º 29733."
-  updated="2026-12-12"
+  updated="2026-12-15"
   intro="Cómo tratamos los datos personales que nos compartes a través de este sitio web, en cumplimiento de la Ley N.º 29733, Ley de Protección de Datos Personales, y su reglamento."
   breadcrumbs={breadcrumbs}
 >
   <h2>1. Responsable del tratamiento</h2>
   <p>
     El responsable del banco de datos es <strong>{site.legalName}</strong>, que opera
-    comercialmente como <strong>TLR Express</strong>, con RUC <strong>{site.ruc}</strong> y domicilio
-    en Calle Puerto Bermúdez, Mz. C, Lote 20, Asoc. Proyecto de Vivienda Los Portales del Rey,
-    Lima y Trujillo, Perú. Para asuntos de privacidad puedes escribir a
-    <span class="pending">correo de privacidad por confirmar</span>.
+    comercialmente como <strong>TLR Express</strong>, con RUC <strong>{site.ruc}</strong> y
+    domicilio fiscal en <strong>{site.fiscalAddress}</strong>, con sedes operativas en Lima,
+    Trujillo y Trujillo - El Porvenir. Para asuntos de privacidad puedes escribir a
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 
   <h2>2. Qué datos personales tratamos</h2>
@@ -33,7 +33,8 @@ const breadcrumbs = [
     </li>
     <li>
       <strong>Datos de la solicitud de cotización:</strong> tipo de carga, origen, destino,
-      descripción de la mercadería, peso aproximado e información adicional que decidas incluir.
+      descripción de la mercadería, peso aproximado, medidas (dimensiones del paquete) e información
+      adicional que decidas incluir.
     </li>
     <li>
       <strong>Datos de reclamos o quejas:</strong> si presentas un reclamo mediante el Libro de
@@ -140,9 +141,9 @@ const breadcrumbs = [
 
   <h2>11. Contacto</h2>
   <p>
-    Para consultas sobre privacidad o para ejercer tus derechos, escríbenos a
-    <span class="pending">correo de privacidad por confirmar</span> o acércate a nuestras sedes de
-    Lima y Trujillo. Los datos de contacto definitivos están pendientes de confirmación por la
-    empresa.
+    Para consultas sobre privacidad o para ejercer tus derechos ARCO (acceso, rectificación,
+    cancelación y oposición), escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>,
+    comunícate al teléfono <strong>{site.phone}</strong> o acércate a nuestras sedes de Lima,
+    Trujillo y Trujillo - El Porvenir.
   </p>
 </LegalPage>

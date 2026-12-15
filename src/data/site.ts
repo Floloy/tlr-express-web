@@ -16,14 +16,16 @@ export const site = {
   name: 'TLR Express',
   legalName: 'Transportes & Servicios Los Reyes S.A.C.',
   ruc: '20481890919',
+  fiscalAddress: 'Av. Manco Cápac Nro. 1145, P.J. Matute, La Victoria, Lima, Perú',
   slogan: 'Entrega a tiempo',
   foundedYear: 2008,
   country: 'Perú',
   url: stripTrailingSlash(env.PUBLIC_SITE_URL || 'https://tlrexpress.pe'),
-  email: (env.PUBLIC_CONTACT_EMAIL || '').trim(),
+  email: (env.PUBLIC_CONTACT_EMAIL || 'datos@tlrexpress.pe').trim(),
   phone: (env.PUBLIC_CONTACT_PHONE || '+51 989 163 661').trim(),
   whatsapp: (env.PUBLIC_WHATSAPP_NUMBER || '51989163661').trim(),
   quoteEndpoint: (env.PUBLIC_QUOTE_ENDPOINT || '/api/quote').trim(),
+  facebook: 'https://www.facebook.com/tlr.express.pe/',
   instagram: 'https://www.instagram.com/tlr_express.pe',
   tiktok: 'https://www.tiktok.com/@tlr_express.pe',
   /**
@@ -44,6 +46,7 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { href: '/', label: 'Inicio', match: '/' },
+  { href: '/nosotros/', label: 'Nosotros', match: '/nosotros' },
   { href: '/servicios/', label: 'Servicios y Flota', match: '/servicios' },
   { href: '/contacto/', label: 'Contacto y Sedes', match: '/contacto' },
 ];
@@ -102,20 +105,10 @@ export const fleet: FleetUnit[] = [
     name: 'Furgones cerrados',
     tagline: 'Carga seca protegida',
     description:
-      'Unidad cerrada para mercadería que necesita resguardo frente a lluvia, polvo y manipulación: abarrotes, textiles, repuestos y cajas paletizadas.',
+      'Unidad cerrada para mercadería que necesita resguardo frente a lluvia, polvo y manipulación: textiles, repuestos, encomiendas y cajas paletizadas.',
     image: '/img/flota-furgon.svg',
     imageAlt: 'Ilustración de un furgón cerrado de carga',
     bullets: ['Carga seca y paletizada', 'Resguardo de la mercadería', 'Ideal para distribución urbana'],
-  },
-  {
-    slug: 'plataforma',
-    name: 'Plataformas abiertas',
-    tagline: 'Carga sobredimensionada',
-    description:
-      'Plataforma para maquinaria, estructuras metálicas, tuberías y materiales de construcción que requieren carga y descarga con equipo.',
-    image: '/img/flota-plataforma.svg',
-    imageAlt: 'Ilustración de un camión plataforma con carga industrial',
-    bullets: ['Maquinaria y estructuras', 'Amarre y eslingado', 'Carga y descarga coordinada'],
   },
   {
     slug: 'trailer',
@@ -131,14 +124,14 @@ export const fleet: FleetUnit[] = [
 
 export const cargoSolutions = [
   {
-    title: 'Carga seca y paletizada',
+    title: 'Transporte de carga, paquetería, encomiendas y mudanzas',
     description:
-      'Abarrotes, textiles, ferretería y cajas paletizadas que necesitan viajar protegidas y consolidadas.',
+      'Trasladamos paquetes, encomiendas, textiles, ferretería, mudanzas y mercadería comercial de forma segura y protegida.',
   },
   {
-    title: 'Maquinaria y carga especial',
+    title: 'Carga voluminosa y especial',
     description:
-      'Equipos industriales, estructuras y materiales que requieren plataforma, amarre y coordinación de maniobras.',
+      'Equipos industriales, maquinaria y mercadería de gran volumen con coordinación directa en cada despacho.',
   },
   {
     title: 'Almacenaje y consolidación',
@@ -148,7 +141,7 @@ export const cargoSolutions = [
 ];
 
 export const sectors = [
-  { title: 'Distribuidores mayoristas', description: 'Abarrotes, bebidas y consumo masivo.' },
+  { title: 'Distribuidores mayoristas', description: 'Mercadería comercial y consumo masivo.' },
   { title: 'Comercios y ferreterías', description: 'Repuestos, herramientas y materiales.' },
   { title: 'Talleres y fábricas', description: 'Insumos, maquinaria y producto terminado.' },
   { title: 'Importadores y exportadores', description: 'Carga desde el puerto y almacenes.' },
@@ -175,7 +168,7 @@ export const corridors = [
 
 export const processSteps = [
   {
-    title: 'Cuéntanos tu carga',
+    title: 'Infórmanos sobre tu carga',
     description: 'Origen, destino, tipo de mercadería y peso estimado. Con eso dimensionamos la unidad.',
   },
   {
@@ -183,12 +176,12 @@ export const processSteps = [
     description: 'Te enviamos la tarifa y la disponibilidad por el canal que indiques en el formulario.',
   },
   {
-    title: 'Coordinamos el recojo',
-    description: 'Definimos fecha, sede o dirección de recojo y la documentación del despacho.',
+    title: 'Coordinamos la recepción',
+    description: 'Definimos fecha, sede de recepción y la documentación del despacho.',
   },
   {
-    title: 'Seguimos tu entrega',
-    description: 'Coordinamos la entrega en destino con el contacto que registres para la carga.',
+    title: 'Recibe tu mercadería a tiempo',
+    description: 'Coordinamos la entrega puntual en destino con el contacto que registres para la carga.',
   },
 ];
 

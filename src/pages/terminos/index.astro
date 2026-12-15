@@ -10,111 +10,856 @@ const breadcrumbs = [
 
 <LegalPage
   title="Términos y condiciones"
-  description="Términos y condiciones de uso del sitio web de TLR Express y de las solicitudes de cotización de transporte de carga y almacenaje."
-  updated="2026-12-12"
-  intro="Condiciones generales para el uso de este sitio web y para el envío de solicitudes de cotización de transporte de carga y almacenaje."
+  description="Términos y condiciones del servicio de transporte de mercancías y de uso del sitio web de TLR Express (Transportes & Servicios Los Reyes S.A.C.)."
+  updated="2026-12-15"
+  intro="Consulta los términos y condiciones aplicables al servicio de transporte de mercancías y al uso del sitio web de Transportes & Servicios Los Reyes S.A.C. (TLR Express)."
   breadcrumbs={breadcrumbs}
 >
-  <h2>1. Información del titular</h2>
-  <p>
-    Este sitio web es operado por <strong>{site.legalName}</strong>, que opera comercialmente como
-    <strong>TLR Express</strong>, con RUC <strong>{site.ruc}</strong> y domicilio en Calle Puerto
-  </p>
+  <div data-terms-tabs>
+    <div
+      role="tablist"
+      aria-label="Documentos de términos y condiciones"
+      class="not-prose mb-8 grid grid-cols-1 gap-3 rounded-card border border-outline bg-surface-low p-2 sm:grid-cols-2"
+    >
+      <button
+        id="tab-transporte"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-transporte"
+        data-tab-target="transporte"
+        class="cursor-pointer rounded-md px-4 py-3 text-left font-headline text-title-md transition-colors bg-primary text-white shadow-card"
+      >
+        <span class="block text-label-sm font-label uppercase tracking-[0.1em] text-accent-soft">
+          Servicio
+        </span>
+        Transporte de mercancías
+      </button>
 
-  <h2>2. Aceptación de las condiciones</h2>
-  <p>
-    Al navegar por este sitio y utilizar sus formularios aceptas estos términos y condiciones. Si no
-    estás de acuerdo, te pedimos no utilizar los formularios ni enviar información.
-  </p>
+      <button
+        id="tab-sitio-web"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-sitio-web"
+        tabindex="-1"
+        data-tab-target="sitio-web"
+        class="cursor-pointer rounded-md px-4 py-3 text-left font-headline text-title-md transition-colors text-primary hover:bg-surface-mid"
+      >
+        <span class="block text-label-sm font-label uppercase tracking-[0.1em] text-muted">
+          Plataforma
+        </span>
+        Uso del sitio web
+      </button>
+    </div>
 
-  <h2>3. Naturaleza de la información publicada</h2>
-  <p>
-    El contenido del sitio tiene carácter informativo. Las descripciones de servicios, unidades y
-    cobertura son referenciales: la disponibilidad, las capacidades y las condiciones de cada
-    despacho se confirman de forma individual al cotizar. Nada de lo publicado constituye una oferta
-    vinculante ni garantiza disponibilidad inmediata.
-  </p>
+    <!-- Pestaña 1: Transporte de mercancías -->
+    <section
+      id="panel-transporte"
+      role="tabpanel"
+      aria-labelledby="tab-transporte"
+      data-tab-panel="transporte"
+    >
+      <p class="font-label text-label-sm uppercase tracking-[0.12em] text-secondary">
+        Términos y condiciones del servicio de transporte de mercancías
+      </p>
+      <p class="font-body text-body-md text-muted">
+        <strong>{site.legalName} – TLR Express</strong> · Última actualización: 15 de diciembre de 2026.
+      </p>
 
-  <h2>4. Solicitudes de cotización</h2>
-  <p>
-    El envío de un formulario de cotización no genera por sí mismo un contrato de transporte. La
-    cotización que recibas estará sujeta a confirmación de la ruta, la unidad disponible, el tipo de
-    carga, la fecha y las condiciones de recojo y entrega. El servicio se entiende contratado solo
-    cuando ambas partes confirman las condiciones y la documentación correspondiente.
-  </p>
-  <p>
-    La información que proporciones debe ser veraz, completa y actualizada, en especial el origen,
-    destino, tipo de mercadería, peso y requisitos especiales. Datos inexactos pueden afectar la
-    cotización, la seguridad del traslado o la viabilidad del servicio.
-  </p>
+      <h2>1. Identificación de la empresa</h2>
+      <p>
+        Los presentes términos y condiciones regulan los servicios de transporte terrestre de
+        mercancías prestados por <strong>{site.legalName}</strong>, que opera comercialmente como
+        <strong>TLR Express</strong>, identificada con RUC <strong>{site.ruc}</strong>, con
+        domicilio fiscal en <strong>{site.fiscalAddress}</strong>, y sedes operativas en Lima,
+        Trujillo y el distrito de El Porvenir, Trujillo.
+      </p>
+      <p>
+        La empresa presta servicios de transporte de carga general para personas naturales y
+        jurídicas, incluyendo operaciones de recepción, traslado, almacenamiento temporal y entrega
+        de mercancías, según las condiciones confirmadas en cada contratación.
+      </p>
 
-  <h2>5. Mercadería y restricciones</h2>
-  <p>
-    No se aceptan cargas cuya naturaleza, embalaje o documentación incumplan la normativa aplicable.
-    Queda prohibido solicitar el traslado de mercadería ilícita, peligrosa sin la declaración y el
-    cumplimiento de las normas específicas, o que pueda poner en riesgo a personas, unidades o
-    terceros. Podemos rechazar una solicitud cuando existan motivos razonables para ello.
-  </p>
-  <p>
-    El remitente es responsable de declarar correctamente el contenido, entregar la documentación
-    requerida y asegurar un embalaje adecuado para el transporte terrestre.
-  </p>
+      <h2>2. Definiciones</h2>
+      <p>Para la interpretación de estos términos se consideran las siguientes definiciones:</p>
+      <ul>
+        <li>
+          <strong>Empresa o transportista:</strong> {site.legalName}, que opera como TLR Express.
+        </li>
+        <li>
+          <strong>Cliente:</strong> Persona natural o jurídica que solicita o contrata los servicios
+          de transporte.
+        </li>
+        <li>
+          <strong>Remitente:</strong> Persona que entrega la mercancía para su traslado.
+        </li>
+        <li>
+          <strong>Destinatario:</strong> Persona natural o jurídica designada para recibir la
+          mercancía.
+        </li>
+        <li>
+          <strong>Mercancía o carga:</strong> Bienes entregados a la empresa para su transporte o
+          almacenamiento.
+        </li>
+        <li>
+          <strong>Servicio:</strong> Operación de recepción, transporte, almacenamiento temporal y
+          entrega de mercancías.
+        </li>
+        <li>
+          <strong>Guía de remisión:</strong> Documento que sustenta el traslado de bienes, según
+          corresponda a la normativa tributaria y de transporte aplicable.
+        </li>
+        <li>
+          <strong>Cotización:</strong> Propuesta comercial que contiene las condiciones económicas y
+          operativas de un servicio solicitado.
+        </li>
+      </ul>
 
-  <h2>6. Precios y pagos</h2>
-  <p>
-    Los importes que se comuniquen en una cotización se refieren exclusivamente a las condiciones
-    indicadas en ella y pueden variar si cambian el peso, el volumen, la ruta, la fecha o los
-    servicios adicionales solicitados. Las condiciones de pago, comprobantes y facturación se
-    informan al confirmar el servicio.
-  </p>
+      <h2>3. Solicitud y contratación del servicio</h2>
+      <p>
+        Los clientes pueden solicitar información o cotizaciones a través del sitio web, teléfono,
+        WhatsApp, correo electrónico o directamente en las sedes de la empresa.
+      </p>
+      <p>Para evaluar una solicitud, la empresa podrá requerir información sobre:</p>
+      <ul>
+        <li>Identificación del remitente y destinatario.</li>
+        <li>Descripción y naturaleza de la mercancía.</li>
+        <li>Cantidad de bultos o unidades.</li>
+        <li>Peso y dimensiones de la carga.</li>
+        <li>Dirección de recojo y destino.</li>
+        <li>Fecha estimada de recojo y entrega.</li>
+        <li>Condiciones especiales de manipulación.</li>
+        <li>Documentación necesaria para el traslado.</li>
+      </ul>
+      <p>
+        La empresa evaluará cada solicitud según la disponibilidad de unidades, capacidad operativa,
+        ruta y características de la mercancía.
+      </p>
+      <p>
+        La contratación del transporte se formalizará mediante la documentación correspondiente,
+        incluyendo la guía de remisión del transportista o carta de porte, según corresponda, y la
+        aceptación de las condiciones comerciales acordadas.
+      </p>
+      <p>
+        Las condiciones particulares confirmadas para cada servicio prevalecerán en aquello que sea
+        específico de la operación, siempre que no contradigan disposiciones legales imperativas.
+      </p>
 
-  <h2>7. Libro de Reclamaciones</h2>
-  <p>
-    La empresa pone a disposición de los consumidores un Libro de Reclamaciones conforme a la Ley
-    N.º 29571. Cuando esté disponible, el acceso se ofrece mediante el enlace externo indicado en el
-    pie de página de este sitio, y también de forma presencial en nuestras sedes. El uso del libro es
-    gratuito y no impide acudir a otras vías de solución de controversias ni es requisito para
-    denunciar ante INDECOPI.
-  </p>
+      <h2>4. Obligaciones del cliente y del remitente</h2>
+      <p>El cliente y el remitente deberán:</p>
+      <ul>
+        <li>Proporcionar información veraz, completa y actualizada sobre la mercancía.</li>
+        <li>Declarar correctamente la naturaleza, cantidad, peso y dimensiones de los bienes.</li>
+        <li>
+          Entregar la documentación necesaria para acreditar la procedencia y legalidad de la
+          mercancía, cuando corresponda.
+        </li>
+        <li>
+          Informar sobre características especiales que puedan afectar la manipulación o transporte.
+        </li>
+        <li>
+          Asegurar que la mercancía se encuentre debidamente embalada y acondicionada.
+        </li>
+        <li>
+          Proporcionar datos correctos del destinatario y las direcciones de recojo y entrega.
+        </li>
+        <li>Cumplir con las condiciones de pago previamente acordadas.</li>
+      </ul>
+      <p>
+        La información incorrecta, incompleta o no declarada podrá afectar la cotización, la
+        seguridad del traslado y la ejecución del servicio.
+      </p>
+      <p>
+        Cuando se detecten inconsistencias, la empresa podrá solicitar aclaraciones, documentación
+        adicional o adoptar medidas razonables para evitar riesgos y cumplir la normativa aplicable.
+      </p>
 
-  <h2>8. Propiedad intelectual</h2>
-  <p>
-    Las marcas, textos, ilustraciones, logotipos, diseño y demás contenidos de este sitio pertenecen
-    a {site.legalName} o se utilizan con autorización. No se permite su reproducción, distribución o
-    modificación sin consentimiento previo por escrito, salvo los usos permitidos por ley.
-  </p>
+      <h2>5. Mercancías prohibidas y restringidas</h2>
+      <p>
+        La empresa no aceptará mercancías cuyo transporte se encuentre prohibido por la legislación
+        peruana.
+      </p>
+      <p>
+        Tampoco aceptará mercancías peligrosas o restringidas que no cuenten con las autorizaciones,
+        declaraciones, embalajes, señalización y condiciones de seguridad exigidas por la normativa
+        aplicable.
+      </p>
+      <p>
+        La recepción de productos sujetos a regulación especial estará condicionada a la evaluación y
+        aceptación expresa de la empresa.
+      </p>
+      <p>
+        El cliente es responsable de declarar correctamente el contenido de los envíos. La omisión o
+        falsedad en la declaración podrá dar lugar a la suspensión del servicio y a las acciones
+        legalmente correspondientes.
+      </p>
+      <p>
+        La empresa podrá rechazar mercancías que, por su naturaleza, estado, embalaje o
+        documentación, representen un riesgo para las personas, las unidades, otras mercancías o
+        terceros.
+      </p>
 
-  <h2>9. Enlaces a terceros</h2>
-  <p>
-    El sitio puede incluir enlaces o contenidos de terceros, como mapas de Google. No controlamos
-    esos servicios y no respondemos por sus contenidos, disponibilidad o políticas. El acceso a
-    ellos es responsabilidad del usuario.
-  </p>
+      <h2>6. Embalaje, acondicionamiento y rotulado</h2>
+      <p>
+        El remitente deberá entregar la mercancía en condiciones adecuadas para su manipulación,
+        carga, traslado, almacenamiento y entrega.
+      </p>
+      <p>
+        El embalaje deberá ser compatible con las características físicas y naturaleza del producto.
+        Se recomienda:
+      </p>
+      <ul>
+        <li>Utilizar embalajes resistentes y adecuados al peso de la mercancía.</li>
+        <li>Proteger correctamente los productos frágiles.</li>
+        <li>Sellar los paquetes y recipientes para evitar aperturas accidentales.</li>
+        <li>Identificar los bultos cuando requieran una manipulación especial.</li>
+        <li>Proteger los líquidos y productos susceptibles de derrames.</li>
+        <li>Informar sobre condiciones particulares de manipulación o conservación.</li>
+      </ul>
+      <p>
+        La empresa podrá observar o rechazar embalajes que no ofrezcan condiciones razonables de
+        seguridad.
+      </p>
+      <p>
+        Cuando la empresa advierta deficiencias de embalaje, podrá comunicarlo al cliente y solicitar
+        su corrección antes de continuar con la operación.
+      </p>
+      <p>
+        La responsabilidad por las consecuencias de un embalaje inadecuado se determinará
+        considerando las circunstancias, las obligaciones de cada parte y la legislación aplicable.
+      </p>
 
-  <h2>10. Limitación de responsabilidad</h2>
-  <p>
-    Dentro de los límites permitidos por la ley, no respondemos por daños indirectos derivados del
-    uso del sitio, de la imposibilidad de acceder a él o de información desactualizada. Esta
-    limitación no afecta los derechos que la normativa de protección al consumidor reconoce a los
-    consumidores ni la responsabilidad que no pueda excluirse legalmente.
-  </p>
+      <h2>7. Recepción de mercancías</h2>
+      <p>
+        La recepción de la carga estará sujeta a la verificación de las condiciones operativas y
+        documentarias del servicio.
+      </p>
+      <p>
+        La empresa podrá registrar la cantidad de bultos, descripción declarada, estado exterior y
+        demás características relevantes de la mercancía.
+      </p>
+      <p>
+        La recepción y sus condiciones podrán acreditarse mediante la guía de remisión del
+        transportista, carta de porte, constancia de recepción u otro documento válido.
+      </p>
+      <p>
+        La verificación exterior de los paquetes no implica necesariamente la apertura o comprobación
+        del contenido interno.
+      </p>
+      <p>
+        Cualquier observación sobre el estado visible de la mercancía deberá registrarse en el
+        documento correspondiente cuando sea posible.
+      </p>
 
-  <h2>11. Modificaciones</h2>
-  <p>
-    Podemos actualizar estos términos para reflejar cambios normativos o en el sitio. La versión
-    vigente es la publicada en esta página, con la fecha de última actualización indicada al inicio.
-  </p>
+      <h2>8. Tarifas, cotizaciones y pagos</h2>
+      <p>El precio del servicio será informado al cliente mediante la cotización correspondiente.</p>
+      <p>La tarifa podrá considerar, según las características de la operación:</p>
+      <ul>
+        <li>Origen y destino.</li>
+        <li>Peso real de la mercancía.</li>
+        <li>Volumen y dimensiones.</li>
+        <li>Tipo de unidad requerida.</li>
+        <li>Distancia y características de la ruta.</li>
+        <li>Requerimientos especiales de manipulación.</li>
+        <li>Servicios de recojo, entrega o almacenamiento.</li>
+        <li>Otros servicios adicionales previamente acordados.</li>
+      </ul>
+      <p>
+        Cuando corresponda utilizar criterios de peso volumétrico o peso facturable, estos serán
+        comunicados al cliente antes de confirmar la contratación.
+      </p>
+      <p>
+        Las cotizaciones estarán sujetas a las características declaradas por el cliente. Si estas
+        cambian, la empresa podrá actualizar la propuesta y comunicar el nuevo importe para su
+        aceptación.
+      </p>
+      <p>
+        Las condiciones de pago, adelantos, saldos, comprobantes y facturación se establecerán al
+        confirmar cada servicio.
+      </p>
+      <p>
+        No se aplicarán cobros adicionales no informados previamente, salvo los supuestos legalmente
+        permitidos y debidamente sustentados.
+      </p>
 
-  <h2>12. Ley aplicable y jurisdicción</h2>
-  <p>
-    Estos términos se rigen por la legislación peruana. Cualquier controversia se somete a los
-    jueces y tribunales competentes del Perú, sin perjuicio de los derechos del consumidor de acudir
-    a la autoridad administrativa correspondiente.
-  </p>
+      <h2>9. Transporte y plazos de entrega</h2>
+      <p>
+        La empresa realizará el transporte de acuerdo con la ruta, fecha y condiciones operativas
+        confirmadas.
+      </p>
+      <p>
+        Los plazos comunicados tendrán el carácter que se indique expresamente en la cotización o
+        documento contractual.
+      </p>
+      <p>
+        La ejecución podrá verse afectada por circunstancias ajenas al control razonable de la empresa,
+        como condiciones climáticas adversas, restricciones de circulación, accidentes, interrupciones
+        de vías, disposiciones de autoridades u otros eventos extraordinarios.
+      </p>
+      <p>
+        Ante una incidencia que afecte significativamente la operación, la empresa procurará informar
+        al cliente mediante los canales de comunicación disponibles.
+      </p>
+      <p>
+        Las estimaciones de entrega no implican una exoneración de las responsabilidades que
+        correspondan por incumplimientos imputables a la empresa.
+      </p>
 
-  <h2>13. Contacto</h2>
-  <p>
-    Para consultas sobre estos términos, escríbenos a
-    <span class="pending">correo de contacto por confirmar</span> o acércate a nuestras sedes de
-  </p>
+      <h2>10. Modalidades de entrega</h2>
+      <p>
+        TLR Express podrá realizar entregas en sus sedes operativas o en domicilios, según la
+        modalidad contratada.
+      </p>
+
+      <h3>10.1. Entrega en sede</h3>
+      <p>
+        Cuando se acuerde la entrega en una sede de la empresa, el destinatario deberá acudir al
+        establecimiento correspondiente y acreditar su identidad o autorización para recibir la
+        mercancía.
+      </p>
+      <p>
+        La empresa comunicará al cliente la disponibilidad de la carga para su recojo mediante los
+        canales de contacto registrados.
+      </p>
+
+      <h3>10.2. Entrega a domicilio</h3>
+      <p>
+        Cuando se contrate una entrega a domicilio, el cliente deberá proporcionar una dirección
+        completa y datos de referencia que permitan ubicar el destino.
+      </p>
+      <p>
+        El destinatario o persona autorizada deberá encontrarse disponible para recibir la mercancía.
+      </p>
+      <p>
+        Si no fuera posible completar la entrega por ausencia del destinatario, dirección incorrecta,
+        falta de acceso u otra circunstancia no imputable a la empresa, se coordinará una nueva
+        entrega o el traslado de la mercancía a una sede, según las posibilidades operativas y las
+        condiciones económicas previamente comunicadas.
+      </p>
+
+      <h3>10.3. Recepción por terceros</h3>
+      <p>
+        La entrega podrá realizarse a una persona autorizada por el destinatario, siempre que se
+        cumplan los mecanismos razonables de identificación y verificación establecidos para el
+        servicio.
+      </p>
+      <p>
+        La entrega deberá quedar respaldada mediante una constancia, cargo, firma, registro digital u
+        otro medio que permita acreditar su realización.
+      </p>
+
+      <h2>11. Seguimiento de mercancías</h2>
+      <p>
+        Los clientes podrán consultar el estado de sus envíos comunicándose con TLR Express mediante
+        teléfono o WhatsApp, utilizando los canales oficiales de atención.
+      </p>
+      <p>
+        Para realizar una consulta, la empresa podrá solicitar información que permita identificar la
+        operación, como el número de guía, datos del remitente, destinatario o referencia del
+        servicio.
+      </p>
+      <p>
+        La información proporcionada estará sujeta a la disponibilidad de los registros operativos.
+      </p>
+      <p>
+        Las consultas de seguimiento tienen carácter informativo y no sustituyen los documentos que
+        acreditan la contratación, recepción o entrega de la mercancía.
+      </p>
+
+      <h2>12. Almacenamiento temporal de mercancías</h2>
+      <p>
+        La empresa podrá realizar almacenamiento temporal de mercancías como parte de sus operaciones
+        de transporte y distribución.
+      </p>
+      <p>
+        Las condiciones de almacenamiento dependerán del tipo de mercancía, espacio disponible,
+        características del servicio y condiciones comerciales acordadas.
+      </p>
+      <p>
+        El cliente deberá proporcionar información sobre los requerimientos especiales de
+        conservación, manipulación o seguridad de sus productos.
+      </p>
+      <p>
+        La empresa comunicará al cliente cualquier condición relevante de almacenamiento, incluyendo
+        los costos adicionales que correspondan, antes de su aplicación.
+      </p>
+      <p>
+        Cuando la mercancía permanezca almacenada por falta de recojo, imposibilidad de entrega o
+        instrucciones pendientes del cliente, la empresa procurará comunicarse con el remitente o
+        destinatario para coordinar su retiro o disposición conforme a las condiciones legales
+        aplicables.
+      </p>
+      <p>
+        No se entenderá que la mercancía ha sido abandonada ni se autoriza su venta, transferencia o
+        destrucción por el solo transcurso del tiempo.
+      </p>
+      <p>
+        El tratamiento de mercancías perecibles, deterioradas o que representen riesgos se realizará
+        conforme a la normativa aplicable y a las medidas necesarias para proteger a las personas y
+        los bienes.
+      </p>
+
+      <h2>13. Seguro de mercancías</h2>
+      <p>
+        Los servicios de transporte de TLR Express incluyen una cobertura de seguro de mercancías, de
+        acuerdo con las condiciones de la póliza contratada por la empresa y las características de
+        cada operación.
+      </p>
+      <p>
+        La cobertura aplicable, los bienes asegurados, límites de indemnización, deducibles,
+        exclusiones, riesgos cubiertos y procedimientos de reclamación estarán sujetos a las
+        condiciones de la póliza vigente y a la documentación correspondiente al servicio.
+      </p>
+      <p>
+        El cliente podrá solicitar información sobre la cobertura aplicable a su mercancía antes de
+        confirmar la contratación.
+      </p>
+      <p>
+        Para facilitar la evaluación de un eventual siniestro, el cliente deberá proporcionar la
+        información y documentación necesaria, incluyendo, cuando corresponda, comprobantes de
+        adquisición, declaración del valor de la mercancía, guía de remisión, fotografías y demás
+        evidencias solicitadas por la aseguradora.
+      </p>
+      <p>
+        En caso de pérdida, daño o cualquier incidente que pudiera estar cubierto, el cliente deberá
+        comunicarlo a la empresa a la brevedad posible para que se realicen las verificaciones y
+        gestiones correspondientes ante la aseguradora.
+      </p>
+      <p>
+        La existencia del seguro no supone una cobertura ilimitada ni garantiza una indemnización
+        automática. La procedencia y el importe de cualquier indemnización se determinarán conforme a
+        la póliza, la evaluación del siniestro y la normativa aplicable.
+      </p>
+      <p>
+        La cobertura de seguro no limita las responsabilidades legales que pudieran corresponder a la
+        empresa.
+      </p>
+
+      <h2>14. Cambios y modificaciones del servicio</h2>
+      <p>
+        Cualquier solicitud de cambio de destino, destinatario, fecha de entrega, modalidad de recojo
+        o condición de transporte deberá comunicarse oportunamente a la empresa.
+      </p>
+      <p>
+        Las modificaciones estarán sujetas a evaluación operativa y podrán generar ajustes en los
+        plazos o costos del servicio.
+      </p>
+      <p>
+        La empresa informará al cliente sobre las condiciones modificadas y solicitará su conformidad
+        cuando corresponda.
+      </p>
+      <p>
+        No se ejecutarán modificaciones que comprometan la seguridad de la operación o contravengan
+        las disposiciones legales aplicables.
+      </p>
+
+      <h2>15. Pérdida, daño o deterioro de mercancías</h2>
+      <p>
+        En caso de pérdida, daño o deterioro de una mercancía durante la prestación del servicio, el
+        cliente deberá comunicar el hecho a TLR Express mediante sus canales oficiales.
+      </p>
+      <p>Para evaluar el incidente, la empresa podrá solicitar:</p>
+      <ul>
+        <li>Número de guía o documento del servicio.</li>
+        <li>Identificación del remitente y destinatario.</li>
+        <li>Descripción de la mercancía afectada.</li>
+        <li>Fotografías o evidencias del daño.</li>
+        <li>Comprobantes que acrediten el valor de los bienes.</li>
+        <li>Documentación adicional necesaria para la evaluación del caso.</li>
+      </ul>
+      <p>
+        La empresa realizará las verificaciones correspondientes y, cuando resulte aplicable,
+        gestionará el procedimiento ante la compañía aseguradora.
+      </p>
+      <p>
+        La determinación de responsabilidades y eventuales compensaciones se realizará considerando
+        las circunstancias del incidente, las obligaciones de las partes, las condiciones de
+        cobertura del seguro y la normativa vigente.
+      </p>
+      <p>
+        Ninguna disposición de estos términos implica una renuncia anticipada del cliente a los
+        derechos que le correspondan legalmente.
+      </p>
+
+      <h2>16. Reclamos y atención de incidencias</h2>
+      <p>
+        Los clientes podrán comunicar incidencias relacionadas con el servicio de transporte
+        mediante:
+      </p>
+      <ul>
+        <li>
+          Correo electrónico: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>Teléfono: <strong>{site.phone}</strong></li>
+        <li>WhatsApp de atención de TLR Express.</li>
+        <li>Atención presencial en las sedes de la empresa.</li>
+      </ul>
+      <p>
+        Para facilitar la atención, se recomienda proporcionar el número de guía, datos de la
+        operación y una descripción clara del inconveniente.
+      </p>
+      <p>Las comunicaciones operativas no sustituyen el Libro de Reclamaciones.</p>
+      <p>
+        Los consumidores podrán presentar quejas o reclamos mediante el Libro de Reclamaciones físico
+        o virtual de la empresa, de acuerdo con la normativa peruana.
+      </p>
+      <p>
+        La atención de estos reclamos se realizará dentro de los plazos legales correspondientes, sin
+        perjuicio del derecho de acudir a INDECOPI u otras autoridades competentes.
+      </p>
+
+      <h2>17. Fuerza mayor y circunstancias extraordinarias</h2>
+      <p>
+        La empresa podrá verse afectada por circunstancias extraordinarias que impidan o dificulten
+        temporalmente la prestación del servicio, tales como desastres naturales, bloqueos de vías,
+        disposiciones de autoridades, conflictos sociales, accidentes, emergencias u otros eventos
+        que no puedan evitarse razonablemente.
+      </p>
+      <p>
+        En estos casos, la empresa comunicará las incidencias relevantes y coordinará con el cliente
+        las medidas necesarias para continuar, reprogramar o resolver la operación, conforme a la
+        legislación aplicable.
+      </p>
+      <p>
+        Esta disposición no constituye una exoneración automática de responsabilidad y su aplicación
+        dependerá de las circunstancias concretas.
+      </p>
+
+      <h2>18. Protección de datos personales</h2>
+      <p>
+        Los datos personales proporcionados durante la contratación, seguimiento, recojo y entrega de
+        mercancías serán tratados conforme a la Ley N.º 29733 y su reglamento vigente.
+      </p>
+      <p>
+        La empresa podrá utilizar dicha información para gestionar la operación, coordinar entregas,
+        verificar identidades, atender consultas, gestionar incidencias y cumplir obligaciones
+        legales.
+      </p>
+      <p>
+        Los datos podrán comunicarse a terceros cuando resulte necesario para ejecutar el servicio,
+        gestionar el seguro, cumplir obligaciones legales o atender requerimientos de autoridades
+        competentes, conforme a la normativa aplicable.
+      </p>
+      <p>
+        Los titulares podrán ejercer los derechos que les reconoce la legislación de protección de
+        datos personales a través de los canales indicados en la{' '}
+        <a href="/privacidad/">Política de Privacidad</a> de TLR Express.
+      </p>
+
+      <h2>19. Disposiciones finales</h2>
+      <p>
+        La aceptación de las condiciones particulares del servicio y la formalización de la
+        documentación correspondiente implican el reconocimiento de las condiciones aplicables a cada
+        operación.
+      </p>
+      <p>
+        Si alguna disposición de estos términos fuera declarada inválida o inaplicable, ello no
+        afectará la validez de las demás disposiciones, siempre que puedan mantenerse conforme a la
+        legislación vigente.
+      </p>
+      <p>
+        Las condiciones de estos términos deberán interpretarse de manera compatible con las normas
+        imperativas de transporte terrestre, protección al consumidor, seguros y demás disposiciones
+        aplicables.
+      </p>
+
+      <h2>20. Legislación aplicable y jurisdicción</h2>
+      <p>
+        Estos términos se rigen por las leyes de la República del Perú, incluyendo las disposiciones
+        aplicables al transporte terrestre de mercancías, protección al consumidor, seguros y demás
+        normativa pertinente.
+      </p>
+      <p>
+        Las controversias serán atendidas mediante los mecanismos legales correspondientes,
+        respetando las competencias de las autoridades administrativas y jurisdiccionales y los
+        derechos reconocidos a los consumidores.
+      </p>
+
+      <h2>21. Contacto</h2>
+      <p>
+        Para consultas relacionadas con los servicios de transporte, almacenamiento, entregas,
+        seguimiento o reclamaciones, puedes comunicarte con:
+      </p>
+      <ul>
+        <li><strong>{site.legalName} – TLR Express</strong></li>
+        <li><strong>RUC:</strong> {site.ruc}</li>
+        <li>
+          <strong>Correo electrónico:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li><strong>Teléfono:</strong> {site.phone}</li>
+        <li><strong>Domicilio fiscal:</strong> {site.fiscalAddress}</li>
+        <li><strong>Sedes operativas:</strong> Lima, Trujillo y El Porvenir, Trujillo.</li>
+      </ul>
+    </section>
+
+    <!-- Pestaña 2: Uso del sitio web -->
+    <section
+      id="panel-sitio-web"
+      role="tabpanel"
+      aria-labelledby="tab-sitio-web"
+      data-tab-panel="sitio-web"
+      hidden
+    >
+      <p class="font-label text-label-sm uppercase tracking-[0.12em] text-secondary">
+        Términos y condiciones de uso del sitio web
+      </p>
+      <p class="font-body text-body-md text-muted">
+        <strong>{site.legalName} – TLR Express</strong> · Última actualización: 15 de diciembre de 2026.
+      </p>
+
+      <h2>1. Información del titular</h2>
+      <p>
+        Este sitio web es operado por <strong>{site.legalName}</strong>, que opera comercialmente
+        bajo el nombre <strong>TLR Express</strong>, identificada con RUC{' '}
+        <strong>{site.ruc}</strong>, con domicilio fiscal en <strong>{site.fiscalAddress}</strong>, y
+        sedes operativas en Lima, Trujillo y el distrito de El Porvenir, Trujillo.
+      </p>
+      <p>
+        Para consultas, puedes comunicarte mediante el correo electrónico{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> o al teléfono{' '}
+        <strong>{site.phone}</strong>.
+      </p>
+
+      <h2>2. Aceptación de las condiciones</h2>
+      <p>
+        Al acceder y navegar por este sitio web, el usuario acepta las presentes condiciones de uso.
+      </p>
+      <p>
+        Si el usuario no está de acuerdo con estas condiciones, deberá abstenerse de utilizar los
+        formularios y funcionalidades disponibles en el sitio.
+      </p>
+      <p>
+        El uso de los formularios de contacto o cotización no implica por sí mismo la contratación de
+        un servicio de transporte.
+      </p>
+
+      <h2>3. Naturaleza de la información publicada</h2>
+      <p>La información publicada tiene carácter informativo y comercial.</p>
+      <p>
+        Las descripciones de servicios, unidades, capacidades, destinos, cobertura y demás
+        características son referenciales y pueden estar sujetas a cambios.
+      </p>
+      <p>
+        La disponibilidad de unidades, rutas, fechas, capacidades y condiciones particulares se
+        confirma individualmente al momento de evaluar y cotizar cada solicitud.
+      </p>
+      <p>
+        El contenido del sitio no constituye una garantía de disponibilidad inmediata ni una oferta
+        contractual vinculante, sin perjuicio de las obligaciones que correspondan por la información
+        publicitaria conforme a la legislación de protección al consumidor.
+      </p>
+
+      <h2>4. Solicitudes de información y cotización</h2>
+      <p>
+        El usuario puede utilizar los formularios disponibles para solicitar información o
+        cotizaciones sobre los servicios de transporte de carga.
+      </p>
+      <p>
+        El envío de una solicitud no genera por sí mismo un contrato de transporte ni obliga a la
+        empresa a aceptar el servicio.
+      </p>
+      <p>
+        Las cotizaciones estarán sujetas a la evaluación de las características de la carga, origen,
+        destino, fecha, disponibilidad de unidades y condiciones operativas.
+      </p>
+      <p>
+        La contratación se formalizará mediante la confirmación de las condiciones comerciales y la
+        documentación correspondiente al servicio, conforme a la normativa aplicable.
+      </p>
+      <p>
+        El usuario declara que la información proporcionada es veraz, completa y actualizada. La
+        empresa podrá solicitar información adicional cuando resulte necesaria para evaluar la
+        viabilidad de la operación.
+      </p>
+
+      <h2>5. Uso adecuado del sitio web</h2>
+      <p>El usuario se compromete a:</p>
+      <ul>
+        <li>Proporcionar información verdadera en los formularios.</li>
+        <li>No utilizar el sitio para actividades ilícitas o fraudulentas.</li>
+        <li>No enviar contenido malicioso que pueda afectar el funcionamiento de la plataforma.</li>
+        <li>
+          No intentar acceder sin autorización a sistemas, bases de datos o funcionalidades
+          restringidas.
+        </li>
+        <li>No utilizar la información publicada para fines que infrinjan derechos de terceros.</li>
+      </ul>
+      <p>
+        La empresa podrá adoptar medidas razonables para proteger la seguridad y disponibilidad del
+        sitio web.
+      </p>
+
+      <h2>6. Protección de datos personales</h2>
+      <p>
+        Los datos personales proporcionados mediante formularios, llamadas, correos electrónicos o
+        WhatsApp serán tratados conforme a la Ley N.º 29733, Ley de Protección de Datos Personales, y
+        su reglamento vigente.
+      </p>
+      <p>La información podrá utilizarse para:</p>
+      <ul>
+        <li>Atender consultas y solicitudes de cotización.</li>
+        <li>Coordinar servicios de transporte.</li>
+        <li>Contactar al usuario respecto de su solicitud.</li>
+        <li>Gestionar relaciones comerciales y contractuales.</li>
+        <li>Cumplir obligaciones legales y administrativas.</li>
+      </ul>
+      <p>
+        El tratamiento de datos personales se encuentra sujeto a la{' '}
+        <a href="/privacidad/">Política de Privacidad</a> de TLR Express, donde se detallan las
+        finalidades, condiciones de conservación, derechos de los titulares y demás información
+        exigida por la normativa.
+      </p>
+      <p>
+        El envío de una solicitud de cotización no constituye por sí solo una autorización para
+        recibir publicidad o comunicaciones comerciales ajenas a dicha solicitud.
+      </p>
+
+      <h2>7. Propiedad intelectual</h2>
+      <p>
+        Las marcas, logotipos, textos, fotografías, ilustraciones, elementos gráficos, diseño y demás
+        contenidos del sitio pertenecen a {site.legalName} o se utilizan con autorización de sus
+        respectivos titulares.
+      </p>
+      <p>
+        Queda prohibida su reproducción, distribución, modificación o utilización con fines
+        comerciales sin autorización previa, salvo los usos permitidos por la legislación vigente.
+      </p>
+
+      <h2>8. Enlaces y servicios de terceros</h2>
+      <p>
+        Este sitio puede incorporar enlaces o funcionalidades proporcionadas por terceros, como
+        servicios de mapas, plataformas de comunicación u otros recursos externos.
+      </p>
+      <p>
+        La empresa no controla las políticas, disponibilidad ni condiciones de dichos servicios. El
+        uso de estos recursos estará sujeto a los términos y políticas de sus respectivos proveedores.
+      </p>
+
+      <h2>9. Disponibilidad y limitación de responsabilidad del sitio</h2>
+      <p>
+        La empresa realiza esfuerzos razonables para mantener el sitio disponible y actualizado.
+      </p>
+      <p>
+        Sin embargo, no garantiza que el acceso sea ininterrumpido o que el contenido se encuentre
+        libre de errores técnicos.
+      </p>
+      <p>
+        Dentro de los límites permitidos por la legislación peruana, la empresa no será responsable
+        por daños indirectos derivados exclusivamente de interrupciones técnicas, fallas de terceros
+        o imposibilidad temporal de acceso al sitio.
+      </p>
+      <p>
+        Esta disposición no limita los derechos de los consumidores ni excluye responsabilidades que
+        legalmente no puedan ser excluidas.
+      </p>
+      <p>
+        Las responsabilidades relacionadas con la prestación efectiva de los servicios de transporte
+        se regulan en los respectivos términos y condiciones del servicio y en los documentos
+        contractuales correspondientes.
+      </p>
+
+      <h2>10. Libro de Reclamaciones</h2>
+      <p>
+        TLR Express pone a disposición de los consumidores el Libro de Reclamaciones, conforme a la
+        normativa peruana de protección al consumidor.
+      </p>
+      <p>
+        El acceso al Libro de Reclamaciones se encuentra disponible mediante el enlace habilitado en
+        el pie de página del sitio web y en los establecimientos comerciales correspondientes.
+      </p>
+      <p>
+        La presentación de una queja o reclamo es gratuita y no limita el derecho del consumidor de
+        acudir a INDECOPI u otras instancias competentes.
+      </p>
+
+      <h2>11. Modificaciones</h2>
+      <p>
+        La empresa podrá actualizar estas condiciones cuando existan cambios normativos, comerciales
+        o tecnológicos que lo justifiquen.
+      </p>
+      <p>
+        Las modificaciones entrarán en vigencia desde su publicación en esta página. Se indicará la
+        fecha de última actualización.
+      </p>
+
+      <h2>12. Legislación aplicable y jurisdicción</h2>
+      <p>Las presentes condiciones se rigen por las leyes de la República del Perú.</p>
+      <p>
+        Cualquier controversia será atendida conforme a los mecanismos de solución de controversias y
+        las competencias jurisdiccionales correspondientes, respetando los derechos reconocidos a los
+        consumidores por la legislación vigente.
+      </p>
+
+      <h2>13. Contacto</h2>
+      <p>Para consultas relacionadas con estas condiciones, puedes comunicarte con TLR Express mediante:</p>
+      <ul>
+        <li>
+          <strong>Correo electrónico:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li><strong>Teléfono:</strong> {site.phone}</li>
+        <li><strong>Domicilio fiscal:</strong> {site.fiscalAddress}</li>
+      </ul>
+      <p>También puedes acudir a nuestras sedes operativas en Lima, Trujillo y El Porvenir, Trujillo.</p>
+    </section>
+  </div>
 </LegalPage>
+
+<script>
+  const container = document.querySelector<HTMLElement>('[data-terms-tabs]');
+
+  if (container) {
+    const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(container.querySelectorAll<HTMLElement>('[data-tab-panel]'));
+
+    const activate = (target: string, focusTab = false) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.tabTarget === target;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.toggle('bg-primary', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('shadow-card', isActive);
+        tab.classList.toggle('text-primary', !isActive);
+        tab.classList.toggle('hover:bg-surface-mid', !isActive);
+
+        const subtitle = tab.querySelector('span');
+        if (subtitle) {
+          subtitle.classList.toggle('text-accent-soft', isActive);
+          subtitle.classList.toggle('text-muted', !isActive);
+        }
+
+        if (isActive && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== target;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tabTarget;
+        if (!target) return;
+        activate(target);
+        if (window.location.hash !== `#${target}`) {
+          history.replaceState(null, '', `#${target}`);
+        }
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const nextIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          const nextTarget = tabs[nextIndex]?.dataset.tabTarget;
+          if (nextTarget) activate(nextTarget, true);
+        }
+      });
+    });
+
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'sitio-web' || hash === 'transporte') {
+      activate(hash);
+    }
+  }
+</script>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="ig-grad-1" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd5"/>
+      <stop offset=".328" stop-color="#ff543f"/>
+      <stop offset=".348" stop-color="#fc5245"/>
+      <stop offset=".504" stop-color="#e64771"/>
+      <stop offset=".643" stop-color="#d53e91"/>
+      <stop offset=".761" stop-color="#cc39a4"/>
+      <stop offset=".841" stop-color="#c837ab"/>
+    </radialGradient>
+    <radialGradient id="ig-grad-2" cx="11.786" cy="5.54" r="29.813" gradientTransform="matrix(1 0 0 .6663 0 1.849)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4168c9"/>
+      <stop offset=".999" stop-color="#4168c9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#ig-grad-1)"/>
+  <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#ig-grad-2)"/>
+  <path fill="#fff" d="M31.5 11h-15A5.5 5.5 0 0 0 11 16.5v15a5.5 5.5 0 0 0 5.5 5.5h15a5.5 5.5 0 0 0 5.5-5.5v-15A5.5 5.5 0 0 0 31.5 11Zm2.7 20.5a2.7 2.7 0 0 1-2.7 2.7h-15a2.7 2.7 0 0 1-2.7-2.7v-15a2.7 2.7 0 0 1 2.7-2.7h15a2.7 2.7 0 0 1 2.7 2.7v15Z"/>
+  <path fill="#fff" d="M24 17a7 7 0 1 0 7 7 7 7 0 0 0-7-7Zm0 11.2a4.2 4.2 0 1 1 4.2-4.2 4.2 4.2 0 0 1-4.2 4.2Z"/>
+  <circle cx="31.4" cy="16.6" r="1.65" fill="#fff"/>
+</svg>

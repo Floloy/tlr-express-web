@@ -24,10 +24,10 @@ export const DOC_TYPES = ['DNI', 'RUC', 'CE', 'PASAPORTE'] as const;
 export type DocType = (typeof DOC_TYPES)[number];
 
 export const CARGO_TYPES = [
-  'Carga seca / abarrotes',
+  'Paquetería y encomiendas',
+  'Mudanzas',
   'Carga paletizada',
   'Maquinaria o equipo industrial',
-  'Materiales de construcción',
   'Carga consolidada',
   'Otro',
 ] as const;
@@ -108,6 +108,7 @@ export interface QuoteInput {
   destination: string;
   merchandise: string;
   weight: string;
+  dimensions: string;
   notes: string;
   consent: true;
 }
@@ -139,9 +140,6 @@ export function validateQuote(raw: Record<string, unknown>): Result<QuoteInput> 
   if (!isValidEmail(email)) errors.email = 'Ingresa un correo electrónico válido.';
 
   const cargoType = normalizeText(raw.cargoType, 80);
-  if (!(CARGO_TYPES as readonly string[]).includes(cargoType)) {
-    errors.cargoType = 'Selecciona el tipo de carga.';
-  }
 
   const origin = normalizeText(raw.origin, LIMITS.location);
   if (origin.length < 2) errors.origin = 'Indica la ciudad o distrito de origen.';
@@ -155,6 +153,15 @@ export function validateQuote(raw: Record<string, unknown>): Result<QuoteInput> 
   }
 
   const weight = normalizeText(raw.weight, 60);
+  if (weight.length < 1) {
+    errors.weight = 'Indica el peso aproximado de la carga.';
+  }
+
+  const dimensions = normalizeText(raw.dimensions, 120);
+  if (dimensions.length < 2) {
+    errors.dimensions = 'Indica las medidas o dimensiones del paquete.';
+  }
+
   const notes = normalizeMultiline(raw.notes, LIMITS.notes);
 
   if (raw.consent !== true) {
@@ -180,6 +187,7 @@ export function validateQuote(raw: Record<string, unknown>): Result<QuoteInput> 
       destination,
       merchandise,
       weight,
+      dimensions,
       notes,
       consent: true,
     },

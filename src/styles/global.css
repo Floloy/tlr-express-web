@@ -17,10 +17,10 @@
   --color-primary: #0126b3;
   --color-primary-container: #0126b3;
   --color-primary-soft: #e9edff;
-  --color-secondary: #ff4e03;
-  --color-secondary-dark: #d94000;
-  --color-accent: #ff4e03;
-  --color-accent-soft: #ffe1d3;
+  --color-secondary: #ffb02e;
+  --color-secondary-dark: #e69a1c;
+  --color-accent: #ffb02e;
+  --color-accent-soft: #ffd477;
   --color-surface: #f9f9ff;
   --color-surface-low: #f1f3ff;
   --color-surface-mid: #e9edff;
@@ -30,8 +30,8 @@
   --color-outline: #c5c6d3;
   --color-outline-dark: #757682;
   --color-inverse: #edf0ff;
-  --color-whatsapp: #006b5f;
-  --color-whatsapp-dark: #004d44;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1ebe5d;
   --color-error: #ba1a1a;
   --color-error-soft: #ffdad6;
   --color-success: #006b5f;
@@ -231,7 +231,7 @@
   }
 
   .btn-primary {
-    @apply bg-secondary text-white hover:bg-secondary-dark;
+    @apply bg-secondary text-[#102B67] hover:bg-secondary-dark;
   }
 
   .btn-outline {
@@ -322,7 +322,7 @@
   }
 
   .pending-inline {
-    @apply rounded-sm bg-accent-soft px-1.5 py-0.5 font-mono text-[0.85em] font-semibold text-secondary-dark;
+    @apply rounded-sm bg-accent-soft px-1.5 py-0.5 font-mono text-[0.85em] font-semibold text-[#102B67];
   }
 
   .field-error {
@@ -371,7 +371,7 @@
   }
 
   .prose-legal .pending {
-    @apply rounded-sm bg-accent-soft px-1 py-0.5 font-mono text-[0.8em] font-semibold text-secondary-dark;
+    @apply rounded-sm bg-accent-soft px-1 py-0.5 font-mono text-[0.8em] font-semibold text-[#102B67];
   }
 }
 
@@ -379,7 +379,7 @@
   .hero-pattern {
     background-color: var(--color-primary-container);
     background-image:
-      radial-gradient(ellipse at 78% 20%, rgb(253 108 25 / 0.28), transparent 46%),
+      radial-gradient(ellipse at 78% 20%, rgb(255 176 46 / 0.28), transparent 46%),
       radial-gradient(ellipse at 15% 100%, rgb(0 28 93 / 0.7), transparent 55%),
       linear-gradient(135deg, #0126b3 0%, #0126b3 54%, #002cb3 100%);
   }

@@ -6,9 +6,9 @@ import { cargoSolutions, processSteps, sedes, site, mapsHref } from '@/data/site
 
 const highlights = [
   {
-    icon: 'package' as const,
-    title: 'Carga seca, maquinaria y consolidada',
-    description: 'Unidades cerradas, plataformas y semirremolques según tu mercadería.',
+    icon: 'lock' as const,
+    title: 'Tu mercadería tiene seguro',
+    description: 'Trasladamos tus envíos con respaldo y seguro de carga para mayor tranquilidad en cada ruta.',
   },
   {
     icon: 'building' as const,
@@ -80,11 +80,6 @@ const highlights = [
               </span>
               <h3 class="text-title-lg text-primary">{solution.title}</h3>
               <p class="font-body text-body-md text-muted">{solution.description}</p>
-              <a href="/contacto/#cotizacion" class="link-arrow mt-auto text-label-sm">
-                Cotizar
-                <Icon name="arrow-right" class="size-3.5" />
-                <span class="sr-only">— {solution.title}</span>
-              </a>
             </article>
           ))
         }
@@ -175,7 +170,7 @@ const highlights = [
           <Icon name="arrow-right" class="size-4" />
         </a>
         <p class="border-t border-white/15 pt-3 font-body text-label-sm text-white/70">
-          Operamos desde {site.foundedYear}. {site.slogan}.
+          {site.slogan}.
         </p>
       </div>
     </div>

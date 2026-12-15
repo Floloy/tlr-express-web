@@ -122,7 +122,7 @@ test.describe('mobile navigation', () => {
     await page.goto('/');
 
     const header = await page.locator('body > header').boundingBox();
-    const logo = await page.locator('body > header img').boundingBox();
+    const logo = await page.locator('body > header a[href="/"] img').boundingBox();
     expect(header).not.toBeNull();
     expect(logo).not.toBeNull();
     expect(header!.height).toBeLessThanOrEqual(73);

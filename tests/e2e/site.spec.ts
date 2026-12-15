@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const pages = [
   { path: '/', heading: /Entrega a tiempo/i },
+  { path: '/nosotros/', heading: /Sobre Nosotros/i },
   { path: '/servicios/', heading: /Servicios y flota/i },
   { path: '/contacto/', heading: /Contacto y sedes/i },
   { path: '/privacidad/', heading: /Política de privacidad/i },

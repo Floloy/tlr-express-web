@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { cargoSolutions, corridors, fleet, sectors, site } from '@/data/site';
+import { cargoSolutions, fleet, sectors, site } from '@/data/site';
 
 const breadcrumbs = [
   { name: 'Inicio', href: '/' },
@@ -33,8 +33,8 @@ const serviceSchema = [
 ---
 
 <BaseLayout
-  title="Servicios y flota para carga pesada"
-  description="Furgones cerrados, plataformas y semirremolques para transporte de carga en Perú. Almacenaje y consolidación en Lima y Trujillo."
+  title="Servicios y flota"
+  description="Furgones cerrados y semirremolques para transporte de carga, paquetería, encomiendas y mudanzas en Perú. Almacenaje y consolidación en Lima y Trujillo."
   breadcrumbs={breadcrumbs}
   jsonLd={serviceSchema}
 >
@@ -42,10 +42,10 @@ const serviceSchema = [
     <div class="container-page flex flex-col gap-3">
       <p class="eyebrow text-accent-soft">Servicios y flota</p>
       <h1 class="text-display-md-mobile text-balance text-white md:text-display-md">
-        Servicios y flota para carga grande
+        Servicios y flota
       </h1>
       <p class="max-w-prose text-pretty font-body text-body-lg text-white/80">
-        Unidades para carga seca, maquinaria y despachos de gran volumen, con almacenaje y
+        Unidades para transporte de carga, paquetería, encomiendas y mudanzas, con almacenaje y
         consolidación en nuestras sedes de Lima y Trujillo.
       </p>
     </div>
@@ -56,7 +56,7 @@ const serviceSchema = [
       <div class="flex max-w-2xl flex-col gap-2">
         <p class="eyebrow">Flota</p>
         <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
-          Elige la unidad según tu carga
+          Asignamos la unidad según tu carga
         </h2>
         <p class="font-body text-body-lg text-muted">
           La unidad se define según el tipo de mercadería, el volumen y la ruta. Cuéntanos qué
@@ -64,7 +64,7 @@ const serviceSchema = [
         </p>
       </div>
 
-      <div class="grid items-stretch gap-6 md:grid-cols-3">
+      <div class="grid items-stretch gap-6 md:grid-cols-2">
         {
           fleet.map((unit) => (
             <article class="card flex h-full flex-col overflow-hidden">
@@ -91,9 +91,6 @@ const serviceSchema = [
                     </li>
                   ))}
                 </ul>
-                <a href="/contacto/#cotizacion" class="btn btn-ghost btn-sm mt-auto w-full">
-                  Cotizar esta unidad
-                </a>
               </div>
             </article>
           ))
@@ -115,8 +112,8 @@ const serviceSchema = [
           Recibimos tu mercadería y preparamos el despacho
         </h2>
         <p class="font-body text-body-lg text-muted">
-          Si vendes al por mayor o despachas pedidos a distintas provincias, puedes enviar tu carga
-          a cualquiera de nuestras sedes. Ahí la recibimos, la consolidamos y coordinamos la salida.
+          Recibimos tu mercadería en nuestras sedes de Lima y Trujillo, la consolidamos y
+          coordinamos la entrega con un solo punto de contacto.
         </p>
         <ul class="grid gap-3 sm:grid-cols-2">
           {
@@ -149,35 +146,6 @@ const serviceSchema = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="container-page flex flex-col gap-gutter-xl">
-      <div class="flex max-w-2xl flex-col gap-2">
-        <p class="eyebrow">Cobertura</p>
-        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
-          Despachos desde Lima y Trujillo
-        </h2>
-        <p class="font-body text-body-lg text-muted">
-          Coordinamos rutas hacia las tres macro-regiones del país. La disponibilidad y el tiempo de
-          tránsito se confirman al cotizar según el destino y la fecha.
-        </p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-3">
-        {
-          corridors.map((corridor, index) => (
-            <div class="card flex flex-col gap-3 p-6">
-              <span class="flex size-11 items-center justify-center rounded-md bg-surface-mid text-secondary">
-                <Icon name={index === 0 ? 'route' : index === 1 ? 'map-pin' : 'truck'} class="size-5" />
-              </span>
-              <h3 class="text-title-lg text-primary">{corridor.name}</h3>
-              <p class="font-body text-body-md text-muted">{corridor.description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="border-t border-outline bg-surface-low py-section">
     <div class="container-page flex flex-col gap-gutter-xl">
       <div class="flex max-w-2xl flex-col gap-2">
@@ -200,8 +168,8 @@ const serviceSchema = [
         <p class="font-body text-body-lg text-ink">
           ¿No sabes qué unidad necesitas? Cuéntanos qué vas a mover y te orientamos.
         </p>
-        <a href="/contacto/#cotizacion" class="btn btn-primary">
-          Cotizar mi carga
+        <a href="/contacto/" class="btn btn-primary">
+          Contactar y ver sedes
           <Icon name="arrow-right" class="size-4" />
         </a>
       </div>
