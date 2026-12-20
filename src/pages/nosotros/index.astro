@@ -15,7 +15,7 @@ const aboutSchema = {
   url: new URL('/nosotros/', site.url).href,
   mainEntity: { '@id': `${site.url}/#organization` },
   description:
-    'Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express): desde 2008 en transporte terrestre de carga pesada, voluminosa y almacenaje desde Lima y Trujillo hacia todo el Perú.',
+    'Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express): desde 2008 en transporte terrestre de carga, encomiendas y almacenaje entre Lima y Trujillo.',
 };
 
 const pillars = [
@@ -42,7 +42,7 @@ const pillars = [
 
 <BaseLayout
   title="Nosotros — Transporte de carga pesada"
-  description="Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express). Desde 2008 moviendo carga pesada, voluminosa y consolidada desde Lima y Trujillo hacia todo el Perú."
+  description="Conoce a Transportes & Servicios Los Reyes S.A.C. (TLR Express). Desde 2008 moviendo carga general, encomiendas y carga consolidada entre Lima y Trujillo."
   breadcrumbs={breadcrumbs}
   jsonLd={aboutSchema}
 >
@@ -77,8 +77,8 @@ const pillars = [
         <p class="text-pretty font-body text-body-md text-muted">
           Como {site.legalName} (RUC {site.ruc}), operamos en el transporte de carga pesada y
           voluminosa, almacenaje y consolidación desde nuestras sedes estratégicas en Lima, Trujillo
-          y Trujillo - El Porvenir, despachando en furgones cerrados, plataformas abiertas y
-          semirremolques hacia todo el Perú.
+          y Trujillo - El Porvenir, operando con furgones cerrados y semirremolques entre Lima y
+          Trujillo.
         </p>
 
         <dl class="mt-2 grid grid-cols-1 gap-4 border-t border-outline pt-4 sm:grid-cols-3">
@@ -98,15 +98,15 @@ const pillars = [
       </div>
 
       <div class="lg:col-span-6">
-        <div class="overflow-hidden rounded-lg border border-outline bg-white">
+        <div class="mx-auto max-w-[440px] overflow-hidden rounded-lg border border-outline bg-white">
           <img
-            src="/img/hero-ruta.svg"
-            width="1600"
-            height="900"
-            alt="Flota de camiones TLR Express en ruta nacional entre Lima y Trujillo"
+            src="/img/colaborador-almacen.webp"
+            width="900"
+            height="1600"
+            alt="Colaborador de TLR Express revisando guías de envío en almacén"
             loading="lazy"
             decoding="async"
-            class="h-80 w-full object-cover"
+            class="aspect-[4/5] w-full object-cover object-top"
           />
         </div>
       </div>

@@ -23,15 +23,6 @@ export const LIMITS = {
 export const DOC_TYPES = ['DNI', 'RUC', 'CE', 'PASAPORTE'] as const;
 export type DocType = (typeof DOC_TYPES)[number];
 
-export const CARGO_TYPES = [
-  'Paquetería y encomiendas',
-  'Mudanzas',
-  'Carga paletizada',
-  'Maquinaria o equipo industrial',
-  'Carga consolidada',
-  'Otro',
-] as const;
-
 const DOC_LABELS: Record<DocType, string> = {
   DNI: 'DNI',
   RUC: 'RUC',

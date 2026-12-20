@@ -2,44 +2,75 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroCarousel from '@/components/HeroCarousel.astro';
 import Icon from '@/components/Icon.astro';
-import { cargoSolutions, processSteps, sedes, site, mapsHref } from '@/data/site';
+import {
+  cargoSolutions,
+  fleet,
+  mapsHref,
+  processSteps,
+  sedes,
+  site,
+  telHref,
+  whatsappHref,
+} from '@/data/site';
 
-const highlights = [
+const waUrl = whatsappHref('Hola TLR Express, quiero consultar por un envío de carga.');
+const phoneHref = telHref();
+
+const trustPillars = [
   {
     icon: 'lock' as const,
     title: 'Tu mercadería tiene seguro',
-    description: 'Trasladamos tus envíos con respaldo y seguro de carga para mayor tranquilidad en cada ruta.',
+    description: 'Cobertura de seguro de carga incluida en ruta conforme a póliza vigente.',
   },
   {
     icon: 'building' as const,
     title: 'Sedes en Lima y Trujillo',
-    description: 'Tres puntos de recepción y despacho en Lima y Trujillo.',
+    description: 'Recepción y entregas en Lima, Trujillo y Trujillo - El Porvenir.',
   },
   {
     icon: 'users' as const,
-    title: 'Atención directa, sin intermediarios',
-    description: 'Coordinas tu despacho con el equipo que opera la carga.',
+    title: 'Atención directa y personalizada',
+    description: 'Coordinas tu envío directamente con el equipo que opera tu carga.',
+  },
+];
+
+const securityPoints = [
+  {
+    icon: 'shield' as const,
+    title: 'Seguro de mercancías incluido',
+    description:
+      'Cada operación cuenta con respaldo de seguro de carga conforme a las condiciones de la póliza vigente.',
+  },
+  {
+    icon: 'file-text' as const,
+    title: 'Verificación en recepción y entrega',
+    description:
+      'Registramos cantidad de bultos, estado exterior y constancia documentaria al recibir y al entregar tu envío.',
+  },
+  {
+    icon: 'message' as const,
+    title: 'Seguimiento directo por WhatsApp o teléfono',
+    description:
+      'Consultas el estado de tu mercadería directamente con el equipo operativo, sin centrales automatizadas.',
   },
 ];
 ---
 
 <BaseLayout
   title="Transporte de carga en Perú"
-  description="TLR Express: transporte de carga pesada y voluminosa, almacenaje y distribución desde Lima y Trujillo hacia todo el Perú. Cotiza tu carga en línea."
+  description="TLR Express (Transportes & Servicios Los Reyes S.A.C.): transporte de carga general, paquetería, encomiendas, mudanzas, distribución y almacenaje entre Lima y Trujillo."
 >
-  <section class="mx-auto w-full px-1 pb-gutter-xl pt-gutter-md">
-    <HeroCarousel />
-  </section>
+  <!-- 1. Apertura fotográfica -->
+  <HeroCarousel />
 
-  <section class="border-y border-outline bg-surface-low py-gutter-xl">
-    <div class="container-page grid gap-4 md:grid-cols-3">
+  <!-- 2. Respaldo inmediato -->
+  <section aria-label="Respaldo operativo" class="border-b border-outline bg-white">
+    <div class="container-page grid divide-y divide-outline/70 md:grid-cols-3 md:divide-x md:divide-y-0">
       {
-        highlights.map((item) => (
-          <div class="flex items-start gap-4">
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-              <Icon name={item.icon} class="size-5" />
-            </span>
-            <div class="flex flex-col gap-0.5">
+        trustPillars.map((item) => (
+          <div class="flex items-start gap-4 py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
+            <Icon name={item.icon} class="mt-0.5 size-6 shrink-0 text-primary" />
+            <div class="flex flex-col gap-1">
               <p class="font-headline text-title-md text-primary">{item.title}</p>
               <p class="font-body text-body-md text-muted">{item.description}</p>
             </div>
@@ -49,37 +80,227 @@ const highlights = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="container-page flex flex-col gap-gutter-xl">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div class="flex max-w-2xl flex-col gap-2">
-          <p class="eyebrow">Soluciones de transporte</p>
-          <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
-            Soluciones pensadas para carga grande
+  <!-- 3. Servicios principales (layout asimétrico con pieza real de entrega en puerta) -->
+  <section class="py-16 lg:py-24">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col gap-8 lg:col-span-7">
+        <div class="flex flex-col gap-3">
+          <h2 class="text-headline-lg-mobile text-balance text-primary md:text-display-md">
+            Transporte, distribución y almacenaje para tu mercadería
           </h2>
-          <p class="font-body text-body-lg text-muted">
-            Adaptamos la unidad y la operación al volumen real de tu negocio: desde palets
-            consolidados hasta maquinaria que necesita plataforma.
+          <p class="max-w-prose text-pretty font-body text-body-lg text-muted">
+            Asignamos la unidad adecuada al tipo, peso y medidas de tu envío, desde paquetería y
+            encomiendas hasta mudanzas y carga comercial consolidada.
           </p>
         </div>
-        <a href="/servicios/" class="link-arrow shrink-0">
-          Ver servicios y flota
-          <Icon name="arrow-right" class="size-4" />
+
+        <ul class="divide-y divide-outline border-y border-outline">
+          {
+            cargoSolutions.map((solution) => (
+              <li class="flex flex-col gap-1.5 py-5">
+                <h3 class="font-headline text-title-lg text-primary">{solution.title}</h3>
+                <p class="font-body text-body-md text-muted">{solution.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/servicios/" class="btn btn-outline">
+            Ver servicios y flota
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="mx-auto max-w-[340px] overflow-hidden rounded-panel border border-outline/70 bg-surface-low shadow-float">
+          <img
+            src="/img/merc-puerta.webp"
+            width="900"
+            height="1600"
+            alt="Colaborador de TLR Express acomodando mercadería en almacén: tu mercadería directo a la puerta de tu negocio"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[9/16] w-full object-cover"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Presentación de la empresa (Nosotros con foto real de colaborador en almacén) -->
+  <section class="border-y border-outline bg-surface-low py-16 lg:py-24">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="order-2 lg:order-1 lg:col-span-5">
+        <figure class="mx-auto max-w-[420px] overflow-hidden rounded-panel bg-white shadow-card">
+          <img
+            src="/img/colaborador-almacen.webp"
+            width="900"
+            height="1600"
+            alt="Colaborador de TLR Express revisando guías de despacho junto a mercadería en almacén"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[3/4] w-full object-cover object-top"
+          />
+        </figure>
+      </div>
+
+      <div class="order-1 flex flex-col gap-6 lg:order-2 lg:col-span-7">
+        <h2 class="text-headline-lg-mobile text-balance text-primary md:text-display-md">
+          {site.legalName}: trato directo en cada envío
+        </h2>
+        <p class="text-pretty font-body text-body-lg text-muted">
+          En <strong>{site.name}</strong> acompañamos a comercios, distribuidores, empresas y
+          personas que necesitan trasladar su mercadería con puntualidad, sin trámites innecesarios
+          y con comunicación directa desde la recepción hasta la entrega.
+        </p>
+        <p class="text-pretty font-body text-body-md text-muted">
+          Operamos formalmente con RUC {site.ruc} y unidades cerradas adaptadas a la protección de
+          tu carga en ruta.
+        </p>
+
+        <dl class="grid grid-cols-2 gap-6 border-t border-outline pt-6 sm:grid-cols-3">
+          <div class="flex flex-col gap-1">
+            <dt class="font-body text-body-md text-muted">Trayectoria</dt>
+            <dd class="font-headline text-title-lg text-primary">Desde {site.foundedYear}</dd>
+          </div>
+          <div class="flex flex-col gap-1">
+            <dt class="font-body text-body-md text-muted">Sedes</dt>
+            <dd class="font-headline text-title-lg text-primary">Lima y Trujillo</dd>
+          </div>
+          <div class="col-span-2 flex flex-col gap-1 sm:col-span-1">
+            <dt class="font-body text-body-md text-muted">RUC</dt>
+            <dd class="font-mono text-title-md text-primary">{site.ruc}</dd>
+          </div>
+        </dl>
+
+        <div class="pt-1">
+          <a href="/nosotros/" class="btn btn-outline">
+            Conocer sobre nosotros
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Cambio de escala: Seguridad, seguro incluido y flota (banda azul corporativo) -->
+  <section class="bg-gradient-to-b from-[#0126b3] to-[#0a1d6e] py-16 text-white lg:py-24">
+    <div class="container-page flex flex-col gap-10 lg:gap-14">
+      <div class="grid items-end gap-6 lg:grid-cols-12">
+        <div class="flex flex-col gap-3 lg:col-span-8">
+          <h2 class="text-headline-lg-mobile text-balance text-white md:text-display-md">
+            Seguridad, resguardo y seguro de carga en cada traslado
+          </h2>
+          <p class="max-w-2xl text-pretty font-body text-body-lg text-white/85">
+            Cuidamos tu mercadería como parte de tu negocio. Operamos con flota propia cerrada y
+            respaldo de seguro de carga entre Lima y Trujillo.
+          </p>
+        </div>
+        <div class="flex lg:col-span-4 lg:justify-end">
+          <a href="/servicios/" class="btn btn-light">
+            Ver flota y unidades
+          </a>
+        </div>
+      </div>
+
+      <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <figure class="flex h-full flex-col overflow-hidden rounded-panel bg-[#07154d] shadow-float ring-1 ring-white/15">
+            <img
+              src="/img/distribucion-flota.webp"
+              width="1400"
+              height="1050"
+              alt="Flota de distribución de TLR Express: camionetas, furgones cerrados y camiones listos para despacho"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full flex-1 object-cover"
+            />
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-4 text-body-md">
+              <span class="font-label text-white">Flota propia en operación</span>
+              <span class="font-body text-[#FFD477]">
+                {fleet.map((unit) => unit.name).join(' · ')}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="flex flex-col justify-between gap-8 lg:col-span-5">
+          <ul class="flex flex-col divide-y divide-white/15">
+            {
+              securityPoints.map((point) => (
+                <li class="flex items-start gap-4 py-6 first:pt-0 last:pb-0">
+                  <span class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md bg-white/10 text-[#FFD477] ring-1 ring-white/15">
+                    <Icon name={point.icon} class="size-5" />
+                  </span>
+                  <div class="flex flex-col gap-1.5">
+                    <h3 class="font-headline text-title-lg text-white">{point.title}</h3>
+                    <p class="font-body text-body-md leading-relaxed text-white/80">
+                      {point.description}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6">
+            <p class="font-body text-body-md text-white/80">
+              Cobertura sujeta a póliza y condiciones del servicio.
+            </p>
+            <a
+              href="/terminos/#transporte"
+              class="font-label text-label-lg text-[#FFD477] underline underline-offset-4 transition-colors hover:text-white"
+            >
+              Ver condiciones del seguro
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Cobertura y Sedes (Lima, Trujillo y El Porvenir) -->
+  <section class="py-16 lg:py-24">
+    <div class="container-page flex flex-col gap-10">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="flex max-w-2xl flex-col gap-3">
+          <h2 class="text-headline-lg-mobile text-balance text-primary md:text-display-md">
+            Cobertura en Lima, Trujillo y El Porvenir
+          </h2>
+          <p class="text-pretty font-body text-body-lg text-muted">
+            Contamos con tres puntos operativos para recibir tu mercadería y coordinar entregas en
+            sede o a domicilio entre Lima y Trujillo.
+          </p>
+        </div>
+        <a href="/contacto/#sedes" class="btn btn-outline shrink-0">
+          Ver sedes y contacto
         </a>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-3">
+      <div class="grid divide-y divide-outline border-y border-outline md:grid-cols-3 md:divide-x md:divide-y-0">
         {
-          cargoSolutions.map((solution, index) => (
-            <article class="card flex h-full flex-col gap-4 p-6">
-              <span class="flex size-11 items-center justify-center rounded-md bg-surface-mid text-secondary">
-                <Icon
-                  name={index === 0 ? 'package' : index === 1 ? 'layers' : 'warehouse'}
-                  class="size-5"
-                />
-              </span>
-              <h3 class="text-title-lg text-primary">{solution.title}</h3>
-              <p class="font-body text-body-md text-muted">{solution.description}</p>
+          sedes.map((sede) => (
+            <article class="flex flex-col gap-2 py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
+              <div class="flex items-center gap-2 text-primary">
+                <Icon name="map-pin" class="size-5 shrink-0 text-secondary" />
+                <h3 class="font-headline text-title-lg text-primary">{sede.name}</h3>
+              </div>
+              <p class="font-body text-body-md text-muted">{sede.note}</p>
+              {sede.addressLines.length > 0 && (
+                <address class="font-body text-body-md not-italic text-ink">
+                  {sede.addressLines.join(', ')}
+                </address>
+              )}
+              {sede.mapQuery && (
+                <a
+                  href={mapsHref(sede.mapQuery)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 w-fit font-label text-label-lg text-primary underline underline-offset-4 hover:text-secondary"
+                >
+                  Abrir en Google Maps
+                </a>
+              )}
             </article>
           ))
         }
@@ -87,27 +308,25 @@ const highlights = [
     </div>
   </section>
 
-  <section class="border-t border-outline bg-surface-low py-section">
-    <div class="container-page flex flex-col gap-gutter-xl">
-      <div class="flex max-w-2xl flex-col gap-2">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
-          De la consulta a la entrega, sin pasos de más
+  <!-- 7. Proceso de servicio (sin numeración 01/02 decorativa) -->
+  <section class="border-t border-outline bg-surface-low py-16 lg:py-24">
+    <div class="container-page flex flex-col gap-12">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <h2 class="text-headline-lg-mobile text-balance text-primary md:text-display-md">
+          De tu consulta a la entrega, sin pasos de más
         </h2>
-        <p class="font-body text-body-lg text-muted">
-          Un proceso simple, con un solo equipo coordinando tu carga de principio a fin.
+        <p class="text-pretty font-body text-body-lg text-muted">
+          Un flujo claro con un solo equipo coordinando tu mercadería desde la recepción hasta el
+          destino final.
         </p>
       </div>
 
-      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {
-          processSteps.map((step, index) => (
-            <li class="flex flex-col gap-3 border-t-2 border-accent pt-4">
-              <span class="font-mono text-mono-md text-secondary tabular-nums">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 class="text-title-lg text-primary">{step.title}</h3>
-              <p class="font-body text-body-md text-muted">{step.description}</p>
+          processSteps.map((step) => (
+            <li class="flex flex-col gap-2.5 border-t-2 border-primary pt-5">
+              <h3 class="font-headline text-title-lg text-primary">{step.title}</h3>
+              <p class="font-body text-body-md leading-relaxed text-muted">{step.description}</p>
             </li>
           ))
         }
@@ -115,63 +334,66 @@ const highlights = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="container-page grid items-center gap-gutter-xl lg:grid-cols-12">
-      <div class="flex flex-col gap-4 lg:col-span-7">
-        <p class="eyebrow">Nuestras sedes</p>
-        <h2 class="text-headline-lg-mobile text-primary md:text-headline-lg">
-          Tres puntos clave para recibir tu mercadería
-        </h2>
-        <p class="font-body text-body-lg text-muted">
-          Coordina tu carga en nuestras sedes de Lima y Trujillo, o solicita el recojo directo en tu
-          almacén o fábrica.
-        </p>
-
-        <div class="grid gap-4 pt-2 sm:grid-cols-2">
-          {
-            sedes.map((sede) => (
-              <div class="card flex flex-col gap-2 p-4">
-                <p class="font-label text-label-sm uppercase tracking-[0.1em] text-secondary">
-                  {sede.eyebrow}
-                </p>
-                <p class="font-headline text-title-md text-primary">{sede.name}</p>
-                {sede.addressLines.length > 0 && (
-                  <address class="font-body text-body-md not-italic text-muted">
-                    {sede.addressLines.join(', ')}
-                  </address>
-                )}
-                {sede.mapQuery && (
+  <!-- 8. Cierre de conversión y contacto directo con mascota Tayta Reyes -->
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-page">
+      <div class="relative rounded-panel bg-gradient-to-br from-[#0126b3] via-[#0b2388] to-[#0a1a5c] text-white shadow-float ring-1 ring-white/10">
+        <div
+          class="pointer-events-none absolute inset-0 rounded-panel bg-[radial-gradient(circle_at_76%_58%,rgba(255,176,46,0.2),transparent_46%)]"
+          aria-hidden="true"
+        />
+        <div class="relative grid items-center gap-8 px-8 pt-10 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:px-14 lg:pt-0">
+          <div class="flex flex-col gap-5 pb-2 lg:col-span-7 lg:py-14">
+            <h2 class="text-headline-lg-mobile text-balance text-white md:text-display-md">
+              Coordina el traslado de tu mercadería hoy
+            </h2>
+            <p class="max-w-xl text-pretty font-body text-body-lg text-white/85">
+              Indícanos origen, destino, peso y medidas de tu envío. Nuestro equipo te responde con la
+              tarifa y disponibilidad por WhatsApp, teléfono o correo.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              {
+                waUrl && (
                   <a
-                    href={mapsHref(sede.mapQuery)}
+                    href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="link-arrow mt-auto text-label-sm"
+                    class="btn btn-whatsapp"
                   >
-                    Ver en el mapa
-                    <Icon name="arrow-up-right" class="size-3.5" />
-                    <span class="sr-only">— {sede.eyebrow} (se abre en una pestaña nueva)</span>
+                    Escribir por WhatsApp
                   </a>
-                )}
-              </div>
-            ))
-          }
-        </div>
-      </div>
+                )
+              }
+              <a href="/contacto/#cotizacion" class="btn btn-primary">
+                Ir al formulario
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-4 font-body text-body-md text-white/90">
+              {phoneHref && (
+                <a href={phoneHref} class="inline-flex items-center gap-2 hover:text-white hover:underline">
+                  <Icon name="phone" class="size-4 shrink-0 text-[#FFD477]" />
+                  {site.phone}
+                </a>
+              )}
+              <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-white hover:underline">
+                <Icon name="mail" class="size-4 shrink-0 text-[#FFD477]" />
+                {site.email}
+              </a>
+            </div>
+          </div>
 
-      <div class="card flex flex-col gap-4 bg-primary-container p-gutter-xl text-white lg:col-span-5">
-        <Icon name="truck" class="size-8 text-accent" />
-        <h3 class="text-title-lg text-white">¿Listo para mover tu carga?</h3>
-        <p class="font-body text-body-md text-white/80">
-          Envíanos el origen, destino y tipo de mercadería. Te respondemos con la tarifa y la
-          disponibilidad por el canal que indiques.
-        </p>
-        <a href="/contacto/#cotizacion" class="btn btn-primary self-start">
-          Ir al formulario
-          <Icon name="arrow-right" class="size-4" />
-        </a>
-        <p class="border-t border-white/15 pt-3 font-body text-label-sm text-white/70">
-          {site.slogan}.
-        </p>
+          <div class="flex items-end justify-center self-end lg:col-span-5 lg:justify-center lg:pl-4">
+            <img
+              src="/img/tayta-reyes.png"
+              width="857"
+              height="963"
+              alt="Tayta Reyes, mascota oficial de TLR Express cargando una caja de envío"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-60 translate-y-2 drop-shadow-[0_16px_28px_rgba(0,0,0,0.34)] sm:w-72 lg:-mt-10 lg:w-80 lg:translate-y-0"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>

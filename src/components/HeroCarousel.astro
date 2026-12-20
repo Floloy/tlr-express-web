@@ -1,52 +1,58 @@
 ---
 /**
- * Accessible hero carousel.
+ * Accessible photographic hero carousel.
  *
- * Manual advance only (no autoplay), three slides, arrow-key support and
- * rectangular indicators matching the visual reference. Only the first slide
- * loads eagerly and at high priority; the rest are lazy.
+ * Three editorial logistics slides with realistic photography, mobile-first
+ * typography, arrow-key support and rectangular indicators. Only the first
+ * slide loads eagerly at high priority; the rest load lazily.
  */
 import Icon from './Icon.astro';
+import { whatsappHref } from '@/data/site';
 
 interface Slide {
-  eyebrow: string;
+  label: string;
   title: string;
   description: string;
   image: string;
   alt: string;
-  primary: { href: string; label: string };
+  primary: { href: string; label: string; external?: boolean };
   secondary?: { href: string; label: string };
 }
 
+const waUrl = whatsappHref('Hola TLR Express, quiero consultar por un envío de carga.');
+
 const slides: Slide[] = [
   {
-    eyebrow: 'Transporte terrestre de carga',
-    title: 'Transporte de carga en Perú para tu negocio',
+    label: 'Transporte de carga nacional',
+    title: 'Transporte de carga entre Lima y Trujillo',
     description:
-      'Trasladamos mercadería, maquinaria y carga paletizada desde Lima y Trujillo hacia todo el Perú, con coordinación directa de cada despacho.',
-    image: '/img/hero-ruta.svg',
-    alt: 'Ilustración de un camión de carga TLR Express en una ruta nacional al atardecer',
+      'Movemos carga general, paquetería, encomiendas y mudanzas con seguro incluido y coordinación directa en cada envío.',
+    image: '/img/hero-camion.webp',
+    alt: 'Camión furgón blanco y azul de carga circulando por carretera costera del Perú al atardecer',
+    primary: waUrl
+      ? { href: waUrl, label: 'Consultar por WhatsApp', external: true }
+      : { href: '/contacto/#cotizacion', label: 'Solicitar información' },
+    secondary: { href: '/servicios/', label: 'Ver servicios y flota' },
+  },
+  {
+    label: 'Flota propia en operación',
+    title: 'Flota propia para distribución y entregas puntuales',
+    description:
+      'Unidades cerradas y semirremolques listos para trasladar tu carga entre Lima, Trujillo y El Porvenir.',
+    image: '/img/distribucion-flota.webp',
+    alt: 'Flota real de camionetas, furgones y camiones de TLR Express en patio de operaciones',
     primary: { href: '/servicios/', label: 'Ver servicios y flota' },
+    secondary: { href: '/contacto/#sedes', label: 'Ver nuestras sedes' },
   },
   {
-    eyebrow: 'Almacenaje y consolidación',
-    title: 'Recibimos, consolidamos y despachamos tu mercadería',
+    label: 'Almacenamiento y consolidación',
+    title: 'Recibimos, almacenamos y consolidamos tu mercadería',
     description:
-      'Recibe tu carga en nuestras sedes, consolida pedidos y coordina el despacho con un solo punto de contacto.',
-    image: '/img/hero-almacen.svg',
-    alt: 'Ilustración de un almacén logístico con palets y montacargas',
-    primary: { href: '/contacto/#cotizacion', label: 'Coordinar un despacho' },
-    secondary: { href: '/servicios/#almacenaje', label: 'Conocer el servicio' },
-  },
-  {
-    eyebrow: 'Tres sedes en Lima y Trujillo',
-    title: 'Deja tu carga donde te quede más cerca',
-    description:
-      'Atendemos en Lima, Trujillo y Trujillo - El Porvenir. También coordinamos el recojo en tu almacén o fábrica.',
-    image: '/img/hero-sedes.svg',
-    alt: 'Ilustración de tres sedes logísticas conectadas por una ruta',
-    primary: { href: '/contacto/#sedes', label: 'Ver sedes y direcciones' },
-    secondary: { href: '/contacto/#cotizacion', label: 'Solicitar recojo' },
+      'Deja tu carga en nuestras sedes de Lima y Trujillo. La resguardamos y coordinamos su entrega con un solo equipo.',
+    image: '/img/servicios-almacen.webp',
+    alt: 'Almacén logístico ordenado con palets embalados y personal verificando inventario',
+    primary: { href: '/servicios/#almacenaje', label: 'Conocer almacenaje' },
+    secondary: { href: '/nosotros/', label: 'Conocer TLR Express' },
   },
 ];
 
@@ -57,10 +63,10 @@ const total = slides.length;
   id="hero-carousel"
   aria-label="Destacados de TLR Express"
   aria-roledescription="carousel"
-  class="relative overflow-hidden border border-outline bg-primary-container"
+  class="relative overflow-hidden bg-primary-container"
   data-carousel
 >
-  <div aria-live="polite" class="relative min-h-[200px] md:min-h-[430px]">
+  <div aria-live="polite" class="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[600px]">
     {
       slides.map((slide, index) => {
         const isFirst = index === 0;
@@ -74,7 +80,7 @@ const total = slides.length;
             data-carousel-slide
             data-active={String(isFirst)}
             hidden={!isFirst}
-            class="relative min-h-[200px] items-center data-[active=true]:flex md:min-h-[430px]"
+            class="relative min-h-[460px] items-center data-[active=true]:flex sm:min-h-[520px] lg:min-h-[600px]"
           >
             <img
               src={slide.image}
@@ -84,29 +90,32 @@ const total = slides.length;
               loading={isFirst ? 'eager' : 'lazy'}
               fetchpriority={isFirst ? 'high' : 'auto'}
               decoding="async"
-              class="absolute inset-0 size-full object-cover"
+              class="absolute inset-0 size-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/20" />
-            <div class="relative z-10 w-full py-2 pb-6 text-white md:py-10 md:pb-12">
-              <div class="mx-auto flex w-full flex-col px-10 md:px-16">
-                <div class="flex max-w-xl flex-col gap-1 md:max-w-2xl md:gap-4">
-                  <span class="chip w-fit bg-accent-soft px-2 py-0.5 text-[9px] leading-3 text-[#102B67] md:px-3 md:py-1 md:text-label-sm">
-                    <Icon name="truck" class="size-4" />
-                    {slide.eyebrow}
-                  </span>
-                  <Heading class="text-shadow-hero text-balance text-[1.125rem] leading-[1.375rem] md:text-display-lg md:leading-[3.375rem]">
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-[#0126b3]/94 via-[#0126b3]/76 to-[#0126b3]/25 sm:via-[#0126b3]/68 sm:to-[#0126b3]/15"
+              aria-hidden="true"
+            />
+            <div class="relative z-10 w-full py-14 pb-20 text-white sm:py-16 sm:pb-24 lg:py-20">
+              <div class="container-page">
+                <div class="flex max-w-2xl flex-col gap-5 sm:gap-6">
+                  <Heading class="text-shadow-hero font-display text-[2rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-balance text-white sm:text-[2.75rem] lg:text-[3.5rem] lg:leading-[1.08]">
                     {slide.title}
                   </Heading>
-                  <p class="max-w-prose text-pretty font-body text-[11px] leading-[15px] text-white/85 md:max-w-xl md:text-body-lg md:leading-7">
+                  <p class="max-w-xl text-pretty font-body text-base leading-relaxed text-white/90 sm:text-lg sm:leading-relaxed">
                     {slide.description}
                   </p>
-                  <div class="flex flex-wrap items-center gap-2 pt-1 md:gap-3 md:pt-3">
-                    <a href={slide.primary.href} class="btn btn-primary px-1.5 py-0.5 text-[8px] md:px-6 md:py-3 md:text-label-lg">
+                  <div class="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
+                    <a
+                      href={slide.primary.href}
+                      target={slide.primary.external ? '_blank' : undefined}
+                      rel={slide.primary.external ? 'noopener noreferrer' : undefined}
+                      class="btn btn-primary"
+                    >
                       {slide.primary.label}
-                      <Icon name="arrow-right" class="size-4" />
                     </a>
                     {slide.secondary && (
-                      <a href={slide.secondary.href} class="btn btn-light px-1.5 py-0.5 text-[8px] md:px-6 md:py-3 md:text-label-lg">
+                      <a href={slide.secondary.href} class="btn btn-light">
                         {slide.secondary.label}
                       </a>
                     )}
@@ -120,42 +129,44 @@ const total = slides.length;
     }
   </div>
 
-  <div class="pointer-events-none absolute inset-y-0 left-2 right-2 z-20 flex items-center justify-between">
-    <button
-      type="button"
-      data-carousel-prev
-      aria-label="Diapositiva anterior"
-      class="pointer-events-auto inline-flex size-[18px] cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:size-9"
-    >
-      <Icon name="chevron-left" class="size-5 md:size-6" />
-    </button>
-    <button
-      type="button"
-      data-carousel-next
-      aria-label="Siguiente diapositiva"
-      class="pointer-events-auto inline-flex size-[18px] cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:size-9"
-    >
-      <Icon name="chevron-right" class="size-5 md:size-6" />
-    </button>
-  </div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-6 z-20 sm:bottom-8">
+    <div class="container-page flex items-center justify-between gap-4">
+      <div role="group" aria-label="Elegir diapositiva" class="pointer-events-auto flex items-center gap-2">
+        {
+          slides.map((slide, index) => (
+            <button
+              type="button"
+              data-carousel-dot
+              data-current={String(index === 0)}
+              aria-label={`Ir a la diapositiva ${index + 1}: ${slide.label}`}
+              aria-current={index === 0 ? 'true' : 'false'}
+              class="group/dot flex h-9 cursor-pointer items-center px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span class="block h-2 w-7 bg-[#B9CCFF] transition-[width,background-color] group-hover/dot:bg-[#B9CCFF]/80 group-data-[current=true]/dot:w-11 group-data-[current=true]/dot:bg-accent" />
+            </button>
+          ))
+        }
+      </div>
 
-  <div
-    role="group"
-    aria-label="Elegir diapositiva"
-    class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 md:bottom-6 md:left-16 md:translate-x-0 md:gap-2"
-  >
-    {
-      slides.map((slide, index) => (
+      <div class="pointer-events-auto flex items-center gap-2">
         <button
           type="button"
-          data-carousel-dot
-          data-current={String(index === 0)}
-          aria-label={`Ir a la diapositiva ${index + 1}: ${slide.eyebrow}`}
-          aria-current={index === 0 ? 'true' : 'false'}
-          class="h-1 w-3.5 cursor-pointer rounded-none bg-[#B9CCFF] transition-[width,background-color] hover:bg-[#B9CCFF]/80 data-[current=true]:w-5 data-[current=true]:bg-accent md:h-2.5 md:w-7 md:data-[current=true]:w-10"
-        />
-      ))
-    }
+          data-carousel-prev
+          aria-label="Diapositiva anterior"
+          class="inline-flex size-10 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Icon name="chevron-left" class="size-5" />
+        </button>
+        <button
+          type="button"
+          data-carousel-next
+          aria-label="Siguiente diapositiva"
+          class="inline-flex size-10 cursor-pointer items-center justify-center rounded-md bg-white/90 text-primary shadow-card transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Icon name="chevron-right" class="size-5" />
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -205,7 +216,7 @@ const total = slides.length;
     const startAutoplay = () => {
       stopAutoplay();
       if (!reducedMotion.matches) {
-        autoplay = window.setInterval(() => show(current + 1), 6000);
+        autoplay = window.setInterval(() => show(current + 1), 6500);
       }
     };
 

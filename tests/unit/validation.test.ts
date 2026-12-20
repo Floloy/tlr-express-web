@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  CARGO_TYPES,
   escapeHtml,
   isHoneypotTripped,
   isValidDocNumber,
@@ -18,12 +17,12 @@ const validQuote = {
   name: 'Transportes Los Reyes',
   phone: '+51 987 654 321',
   email: 'Compras@Example.PE',
-  cargoType: CARGO_TYPES[0],
-  origin: 'Callao',
-  destination: 'Arequipa',
-  merchandise: 'Cajas paletizadas de abarrotes',
+  origin: 'Lima',
+  destination: 'Trujillo',
+  merchandise: 'Cajas paletizadas de carga general',
   weight: '2 toneladas',
-  notes: 'Recojo en almacén del cliente.',
+  dimensions: '60 x 40 x 40 cm',
+  notes: 'Recepción en sede Lima.',
   consent: true,
 };
 
@@ -79,6 +78,8 @@ describe('validateQuote', () => {
 
     expect(result.data.email).toBe('compras@example.pe');
     expect(result.data.phone).toBe('+51 987 654 321');
+    expect(result.data.weight).toBe('2 toneladas');
+    expect(result.data.dimensions).toBe('60 x 40 x 40 cm');
     expect(result.data.consent).toBe(true);
   });
 
@@ -93,28 +94,31 @@ describe('validateQuote', () => {
       'name',
       'phone',
       'email',
-      'cargoType',
       'origin',
       'destination',
       'merchandise',
+      'weight',
+      'dimensions',
       'consent',
     ]) {
       expect(result.errors[field], `expected an error for ${field}`).toBeTruthy();
     }
   });
 
-  it('rejects a RUC with an invalid prefix and an unknown cargo type', () => {
+  it('rejects a RUC with an invalid prefix and missing weight or dimensions', () => {
     const result = validateQuote({
       ...validQuote,
       docNumber: '30481890919',
-      cargoType: 'Carga inexistente',
+      weight: '',
+      dimensions: '',
     });
 
     expect(result.ok).toBe(false);
     if (result.ok) return;
 
     expect(result.errors.docNumber).toContain('RUC');
-    expect(result.errors.cargoType).toBeTruthy();
+    expect(result.errors.weight).toBeTruthy();
+    expect(result.errors.dimensions).toBeTruthy();
   });
 
   it('rejects submissions where the honeypot was filled', () => {

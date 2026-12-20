@@ -11,7 +11,7 @@ const breadcrumbs = [
 <LegalPage
   title="Términos y condiciones"
   description="Términos y condiciones del servicio de transporte de mercancías y de uso del sitio web de TLR Express (Transportes & Servicios Los Reyes S.A.C.)."
-  updated="2026-12-15"
+  updated="2026-12-19"
   intro="Consulta los términos y condiciones aplicables al servicio de transporte de mercancías y al uso del sitio web de Transportes & Servicios Los Reyes S.A.C. (TLR Express)."
   breadcrumbs={breadcrumbs}
 >
@@ -64,7 +64,7 @@ const breadcrumbs = [
         Términos y condiciones del servicio de transporte de mercancías
       </p>
       <p class="font-body text-body-md text-muted">
-        <strong>{site.legalName} – TLR Express</strong> · Última actualización: 15 de diciembre de 2026.
+        <strong>{site.legalName} – TLR Express</strong> · Última actualización: 19 de diciembre de 2026.
       </p>
 
       <h2>1. Identificación de la empresa</h2>
@@ -435,6 +435,82 @@ const breadcrumbs = [
         La cobertura de seguro no limita las responsabilidades legales que pudieran corresponder a la
         empresa.
       </p>
+
+      <h3 id="materia-asegurada" class="scroll-mt-24">13.1. Materia asegurada</h3>
+      <p>
+        De acuerdo con las condiciones de la póliza vigente, la cobertura de seguro comprende las
+        siguientes categorías y bienes asegurados:
+      </p>
+      <ul>
+        <li>
+          <strong>Enseres y artículos del hogar:</strong> enseres del hogar, artículos en general
+          del hogar, dormitorios, utensilios de cocina, menaje, sillas de bebé, scooters, camas de
+          mascota, platos de mascota, accesorios de mascota, ropa de mascota, juguetes, corrales,
+          andadores, bicicletas, guantes y tocas.
+        </li>
+        <li>
+          <strong>Insumos de repostería en general:</strong> manjar, fudge, cajas para torta, pisos
+          de torta, coberturas y gotas de chocolate, masa elástica, conservas, levaduras,
+          premezclas, moldes, caramelinas, rellenos, chantilly, esencias y bitter.
+        </li>
+        <li>
+          <strong>Materiales industriales.</strong>
+        </li>
+        <li>
+          <strong>Artículos agrícolas, envases y mallas:</strong> cajas cosecheras, jabas, bidones,
+          tachos recolectores, bobinas, driza, galoneras, malla raschel, mallas en general,
+          mangueras, rollos de plástico con púas, grapas, tijera de poda y serrucho de poda.
+        </li>
+        <li>
+          <strong>Calzado:</strong> zapatos en general, zapatillas, pantuflas y sandalias.
+        </li>
+        <li>
+          <strong>Productos descartables y embalaje:</strong> productos descartables en general,
+          bolsas, botellas plásticas, sorbetes, papel kraft, pirotines, stretch film, brochetas de
+          bambú y cinta de embalaje.
+        </li>
+        <li>
+          <strong>Artículos de ferretería:</strong> cajas moledoras, pinturas, palanas, reglas de
+          aluminio, cantoneras, perfiles, thinner, geomembranas, válvulas, carretillas, baterías,
+          grass decorativo, tubos, unión dentada, broca, llaves francesas y escuadra.
+        </li>
+        <li>
+          <strong>Acabados y estructuras:</strong> wallpanel, cielo raso, tubos ovalados cromados,
+          varillas y preformas.
+        </li>
+        <li>
+          <strong>Maquinaria y equipos:</strong> minidumper eléctrico, dumper eléctrico,
+          generadores, compresora, motores gasolineros, motores en general, planchas compactadoras,
+          motocultores, apisonador, mezcladoras, winche a gasolina, bases hidrolavadoras, cortadoras,
+          trompos, fardos industriales y tanque motorreductor.
+        </li>
+        <li>
+          <strong>Papelería, aseo y lubricantes:</strong> papel bond, palitos de madera,
+          servilletas, toallas húmedas, shampoo, detergente, jabón líquido, papel tapiz decorativo,
+          papel sulfito y lubricantes.
+        </li>
+        <li>
+          <strong>Vehículos menores:</strong> cuatrimotos, motos, mini motocross y mototaxi.
+        </li>
+        <li>
+          <strong>Paneles solares.</strong>
+        </li>
+        <li>
+          <strong>Insumos químicos.</strong>
+        </li>
+        <li>
+          <strong>Automotriz y minería:</strong> repuestos de autos, camionetas y camiones; insumos,
+          materiales y equipos para minería.
+        </li>
+        <li>
+          <strong>Insumos médicos:</strong> campo quirúrgico descartable, gorros, botas descartables
+          cubre calzado, pantalón descartable, mandil descartable, algodón hidrófilo, gasas y apósito
+          ocular de gasa.
+        </li>
+        <li>
+          <strong>Productos farmacéuticos y medicina en general.</strong>
+        </li>
+      </ul>
 
       <h2>14. Cambios y modificaciones del servicio</h2>
       <p>
@@ -860,6 +936,9 @@ const breadcrumbs = [
     const hash = window.location.hash.replace('#', '');
     if (hash === 'sitio-web' || hash === 'transporte') {
       activate(hash);
+    } else if (hash === 'materia-asegurada') {
+      activate('transporte');
+      document.getElementById('materia-asegurada')?.scrollIntoView();
     }
   }
 </script>

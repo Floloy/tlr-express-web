@@ -34,7 +34,7 @@ export const site = {
    */
   complaintsUrl: (env.PUBLIC_COMPLAINTS_URL || '').trim(),
   description:
-    'TLR Express, transportes y servicios Los Reyes S.A.C.: transporte terrestre de carga pesada y voluminosa, almacenaje y distribución desde Lima y Trujillo hacia todo el Perú.',
+    'TLR Express, transportes y servicios Los Reyes S.A.C.: transporte terrestre de carga, paquetería, encomiendas, mudanzas y almacenaje entre Lima y Trujillo.',
 } as const;
 
 export interface NavItem {
@@ -65,14 +65,16 @@ export const sedes: Sede[] = [
     id: 'lima',
     eyebrow: 'Sede Lima',
     name: 'Lima',
-    addressLines: [],
+    addressLines: ['Av. Manco Cápac 1154', 'La Victoria, Lima'],
+    mapQuery: 'Av. Manco Cápac 1154, La Victoria, Lima, Perú',
     note: 'Coordinación de recepción y despacho en Lima.',
   },
   {
     id: 'trujillo',
     eyebrow: 'Sede Trujillo',
     name: 'Trujillo',
-    addressLines: [],
+    addressLines: ['Av. Ricardo Palma 620', 'Urb. Santo Dominguito, Trujillo'],
+    mapQuery: 'Av. Ricardo Palma 620, Urb. Santo Dominguito, Trujillo, Perú',
     note: 'Coordinación de recepción y despacho en Trujillo.',
   },
   {
@@ -106,8 +108,8 @@ export const fleet: FleetUnit[] = [
     tagline: 'Carga seca protegida',
     description:
       'Unidad cerrada para mercadería que necesita resguardo frente a lluvia, polvo y manipulación: textiles, repuestos, encomiendas y cajas paletizadas.',
-    image: '/img/flota-furgon.svg',
-    imageAlt: 'Ilustración de un furgón cerrado de carga',
+    image: '/img/distribucion-flota.webp',
+    imageAlt: 'Flota de furgones y unidades de distribución de TLR Express',
     bullets: ['Carga seca y paletizada', 'Resguardo de la mercadería', 'Ideal para distribución urbana'],
   },
   {
@@ -116,8 +118,8 @@ export const fleet: FleetUnit[] = [
     tagline: 'Despachos de gran volumen',
     description:
       'Semirremolque para despachos completos desde el puerto, almacenes o fábricas hacia provincias, con coordinación de ruta.',
-    image: '/img/flota-trailer.svg',
-    imageAlt: 'Ilustración de un semirremolque de carga de gran volumen',
+    image: '/img/hero-camion.webp',
+    imageAlt: 'Semirremolque cerrado en carretera costera del Perú',
     bullets: ['Volúmenes mayores', 'Rutas nacionales', 'Coordinación de despacho'],
   },
 ];
@@ -145,25 +147,6 @@ export const sectors = [
   { title: 'Comercios y ferreterías', description: 'Repuestos, herramientas y materiales.' },
   { title: 'Talleres y fábricas', description: 'Insumos, maquinaria y producto terminado.' },
   { title: 'Importadores y exportadores', description: 'Carga desde el puerto y almacenes.' },
-];
-
-/** Macro-regions only. Specific routes and frequencies are quoted per shipment. */
-export const corridors = [
-  {
-    name: 'Costa',
-    description:
-      'Despachos a lo largo de la costa peruana. La disponibilidad se confirma según la ruta y la fecha de tu cotización.',
-  },
-  {
-    name: 'Sierra',
-    description:
-      'Unidades y coordinación para rutas de sierra. Coordinamos la unidad adecuada al tipo y volumen de carga.',
-  },
-  {
-    name: 'Selva',
-    description:
-      'Coordinación de despachos hacia la selva, con planificación de ruta y tiempos informados al cotizar.',
-  },
 ];
 
 export const processSteps = [

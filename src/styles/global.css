@@ -258,10 +258,6 @@
     @apply rounded-card border border-outline bg-white shadow-card;
   }
 
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-pill px-3 py-1 font-label text-label-sm;
-  }
-
   .link-arrow {
     @apply inline-flex items-center gap-1 font-label text-label-lg text-secondary transition-colors hover:text-primary;
   }
@@ -309,10 +305,6 @@
     @apply border-primary/20 bg-primary-soft text-primary;
   }
 
-  .alert-warning {
-    @apply border-accent/40 bg-accent-soft text-ink;
-  }
-
   .alert-error {
     @apply border-error/30 bg-error-soft text-error;
   }
@@ -327,10 +319,6 @@
 
   .field-error {
     @apply font-label text-label-sm text-error;
-  }
-
-  .input-invalid {
-    @apply border-error focus:border-error focus:ring-error/20;
   }
 
   .prose-legal {
@@ -369,37 +357,10 @@
   .prose-legal strong {
     @apply text-ink;
   }
-
-  .prose-legal .pending {
-    @apply rounded-sm bg-accent-soft px-1 py-0.5 font-mono text-[0.8em] font-semibold text-[#102B67];
-  }
 }
 
 @layer utilities {
-  .hero-pattern {
-    background-color: var(--color-primary-container);
-    background-image:
-      radial-gradient(ellipse at 78% 20%, rgb(255 176 46 / 0.28), transparent 46%),
-      radial-gradient(ellipse at 15% 100%, rgb(0 28 93 / 0.7), transparent 55%),
-      linear-gradient(135deg, #0126b3 0%, #0126b3 54%, #002cb3 100%);
-  }
-
-  .hero-grid {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
   .text-shadow-hero {
     text-shadow: 0 2px 18px rgb(0 0 0 / 0.28);
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
   }
 }

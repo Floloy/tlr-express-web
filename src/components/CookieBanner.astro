@@ -1,36 +1,52 @@
 ---
 /**
- * Cookie consent banner.
+ * Cookie consent modal.
  *
  * The site loads no analytics or advertising scripts, so "essential only" is
- * already the default behaviour. The banner still records an explicit choice so
- * a future consent-gated integration can read it before loading anything.
+ * already the default behaviour. The modal records an explicit choice before
+ * visitors proceed so any future consent-gated integration can read it first.
  */
+import Icon from './Icon.astro';
 ---
 
 <section
   id="cookie-banner"
-  class="fixed inset-x-0 bottom-0 z-[60] border-t border-outline bg-white shadow-[0_-8px_30px_rgb(0_28_93_/_0.12)]"
+  role="dialog"
+  aria-modal="true"
   aria-labelledby="cookie-banner-title"
+  class="fixed inset-0 z-[70] items-center justify-center bg-[#061136]/60 p-4 backdrop-blur-[2px] [&:not([hidden])]:flex"
   hidden
 >
-  <div class="container-page flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
-    <div class="max-w-2xl">
-      <h2 id="cookie-banner-title" class="font-headline text-title-md text-primary">
-        Podemos mejorar tu experiencia con cookies
-      </h2>
-      <p class="mt-1 font-body text-body-md text-muted">
-        Usamos cookies esenciales para recordar tu configuración y permitir que el sitio funcione.
-        Con tu permiso podremos medir el uso y ofrecerte una experiencia más personalizada.
-        Si rechazas, seguirás pudiendo navegar sin funciones opcionales. Puedes leer la
-        <a href="/cookies/" class="font-label text-secondary underline hover:text-primary">
-          política de cookies
-        </a>.
-      </p>
+  <div class="w-full max-w-[460px] overflow-hidden rounded-panel border border-primary/15 border-t-4 border-t-primary bg-white p-6 shadow-[0_24px_60px_rgb(1_38_179_/_0.35)] sm:p-7">
+    <div class="flex items-start gap-3.5">
+      <span
+        class="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary"
+        aria-hidden="true"
+      >
+        <Icon name="shield" class="size-5" />
+      </span>
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <h2 id="cookie-banner-title" tabindex="-1" class="font-headline text-title-lg leading-snug text-primary focus:outline-none">
+          Podemos mejorar tu experiencia con cookies
+        </h2>
+        <p class="font-body text-body-md leading-relaxed text-muted">
+          Usamos cookies esenciales para que el sitio funcione y recordar tu elección. Con tu permiso
+          podremos medir el uso y mejorar tu experiencia. Si rechazas, navegarás sin funciones
+          opcionales. Lee nuestra
+          <a href="/cookies/" class="font-label font-semibold text-primary underline underline-offset-2 hover:text-primary/80">
+            política de cookies
+          </a>.
+        </p>
+      </div>
     </div>
-    <div class="flex shrink-0 flex-wrap items-center gap-2">
-      <button type="button" class="btn btn-primary btn-sm" data-consent="all">Aceptar cookies</button>
-      <button type="button" class="btn btn-outline btn-sm" data-consent="essential">Rechazar</button>
+
+    <div class="mt-5 flex flex-wrap gap-2.5">
+      <button type="button" class="btn btn-primary flex-1 px-4 py-2.5 text-label-lg" data-consent="all">
+        Aceptar cookies
+      </button>
+      <button type="button" class="btn btn-outline flex-1 px-4 py-2.5 text-label-lg" data-consent="essential">
+        Rechazar
+      </button>
     </div>
   </div>
 </section>
@@ -38,6 +54,7 @@
 <script>
   const STORAGE_KEY = 'tlr-cookie-consent';
   const banner = document.getElementById('cookie-banner');
+  const title = document.getElementById('cookie-banner-title');
 
   function readConsent(): string | null {
     try {
@@ -68,6 +85,7 @@
     document.documentElement.dataset.cookieConsent = existing;
   } else if (banner) {
     banner.hidden = false;
+    title?.focus();
   }
 
   banner?.addEventListener('click', (event) => {
@@ -84,5 +102,6 @@
     if (!opener || !banner) return;
     event.preventDefault();
     banner.hidden = false;
+    title?.focus();
   });
 </script>
